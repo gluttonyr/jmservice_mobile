@@ -125,6 +125,10 @@ export default function RootLayout() {
                 name="config/slide-editor"
                 options={pushedScreen}
               />
+              <Stack.Screen name="coupons/index" options={pushedScreen} />
+              <Stack.Screen name="coupons/[id]" options={pushedScreen} />
+              <Stack.Screen name="admin_coupons/index" options={pushedScreen} />
+              <Stack.Screen name="admin_coupons/new" options={pushedScreen} />
 
               <Stack.Screen name="+not-found" />
             </Stack>

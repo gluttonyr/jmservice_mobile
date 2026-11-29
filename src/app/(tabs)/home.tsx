@@ -1,4 +1,5 @@
 import { InstallAppButton } from '@/components/InstallAppButton';
+import { CouponsHomeSection } from '@/components/coupons/CouponsHomeSection';
 import { OrbitBackground, OrbitStar } from '@/components/orbit';
 import { SocialLinks } from '@/components/SocialLinks';
 import { UserAvatar } from '@/components/UserAvatar';
@@ -358,6 +359,9 @@ export default function HomeScreen() {
 
         {/* Website only: install it as an application (hidden once installed). */}
         <InstallAppButton variant="card" style={{ marginBottom: 24 }} />
+
+        {/* Coupons of the day published by the admin (nothing shown when there is none). */}
+        <CouponsHomeSection />
 
         {/* Upcoming events */}
         <View style={styles.section}>

@@ -15,7 +15,15 @@ import { usePresenceCount } from '@/hooks/usepresenceCount';
 import { goToTab } from '@/utils/tabNavigation';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router, useFocusEffect } from 'expo-router';
-import { Bell, ChevronRight, Crown, Image as ImageIcon, Settings2, Shield } from 'lucide-react-native';
+import {
+  Bell,
+  ChevronRight,
+  Crown,
+  Image as ImageIcon,
+  Settings2,
+  Shield,
+  Ticket,
+} from 'lucide-react-native';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Alert, Animated, Image, Platform, ScrollView, StyleSheet, Switch, Text, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -445,6 +453,20 @@ export default function AdminDashboard() {
               <Text style={styles.slideAddLabel}>Ajouter</Text>
             </TouchableOpacity>
           </ScrollView>
+        </View>
+
+        {/* ── Coupons du jour ── */}
+        <View style={styles.section}>
+          <TouchableOpacity style={styles.pushCard} onPress={() => router.push('/admin_coupons' as any)} activeOpacity={0.8}>
+            <View style={styles.pushIcon}>
+              <Ticket color={Colors.admin} size={20} />
+            </View>
+            <View style={styles.pushCopy}>
+              <Text style={styles.pushTitle}>Coupons du jour</Text>
+              <Text style={styles.pushSubtitle}>Publier un coupon, le marquer gagné ou perdu</Text>
+            </View>
+            <ChevronRight color={Colors.admin} size={20} />
+          </TouchableOpacity>
         </View>
 
         {/* ── Notifications push ── */}

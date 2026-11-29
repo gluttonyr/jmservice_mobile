@@ -5,6 +5,7 @@ import { ImagePreviewModal } from '@/components/ImagePreviewModel';
 import { DateSeparator } from '@/components/dateSeparator';
 import { formatDayLabel } from '@/components/chatGrouping';
 import { ChatHeader } from '@/components/orbit';
+import { CodeRow, StatusBadge } from '@/components/coupons/CouponTicket';
 import JMLogo from '@/components/ui/JMLogo';
 import { Colors, pick } from '@/constants/colors';
 import { Font } from '@/constants/fonts';
@@ -169,12 +170,38 @@ export default function UserNotificationsScreen() {
   useEffect(() => {
     const subscription = Notifications.addNotificationReceivedListener((notification) => {
       const data = notification.request.content.data as { type?: string };
-      if (data.type === 'ADMIN_BROADCAST' || data.type === 'transaction') void load();
+      if (data.type === 'ADMIN_BROADCAST' || data.type === 'transaction' || data.type === 'COUPON') void load();
     });
     return () => subscription.remove();
   }, [load]);
 
-  const renderItem = ({ item }: { item: AppNotification }) => (
+  // A coupon notification is a small ticket that opens the coupon (codes can be copied right here).
+  const renderItem = ({ item }: { item: AppNotification }) => item.coupon ? (
+    <View style={styles.messageWrap}>
+      <TouchableOpacity
+        style={[styles.messageCard, styles.couponCard]}
+        activeOpacity={0.85}
+        onPress={() => router.push({ pathname: '/coupons/[id]', params: { id: item.coupon!.id } } as any)}
+        accessibilityRole="button"
+        accessibilityLabel="Ouvrir le coupon"
+      >
+        <View style={styles.messageHeader}>
+          <View style={styles.messageIcon}>
+            <JMLogo size={18} />
+          </View>
+          <Text style={styles.sender}>JM Services</Text>
+          <View style={{ marginLeft: 'auto' }}><StatusBadge status={item.coupon.status} small /></View>
+        </View>
+        <Text style={styles.title}>{item.title} · n°{item.coupon.number}</Text>
+        {!!item.coupon.imageUrl && <NotificationImage uri={item.coupon.imageUrl} width={Math.min(windowWidth * 0.76, 400)} onPress={() => setPreviewUri(item.coupon!.imageUrl)} />}
+        {(!!item.coupon.odds || !!item.coupon.note) && (
+          <Text style={styles.body}>{item.coupon.odds ? `Cote ${item.coupon.odds}` : ''}{item.coupon.note ? `${item.coupon.odds ? ' · ' : ''}${item.coupon.note}` : ''}</Text>
+        )}
+        {item.coupon.codes.map((c) => <CodeRow key={c.bookmaker} bookmaker={c.bookmaker} code={c.code} size="s" />)}
+        <Text style={styles.date}>{formatDate(item.createdAt)}</Text>
+      </TouchableOpacity>
+    </View>
+  ) : (
     <View style={styles.messageWrap}>
       <View style={styles.messageCard}>
         <View style={styles.messageHeader}>
@@ -252,6 +279,7 @@ const styles = StyleSheet.create({
   list: { flexGrow: 1, padding: 16, gap: 10 },
   emptyList: { justifyContent: 'center' },
   messageWrap: { width: '100%', alignItems: 'flex-start' },
+  couponCard: { borderWidth: 1, borderColor: 'rgba(255,194,51,0.4)', maxWidth: 420, width: '88%' },
   messageCard: { alignSelf: 'flex-start', maxWidth: '88%', padding: 14, borderRadius: 22, borderTopLeftRadius: 6, backgroundColor: pick('#16224D', '#F1F4FB'), gap: 8 },
   messageHeader: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   messageIcon: { width: 30, height: 30, alignItems: 'center', justifyContent: 'center', borderRadius: 15, backgroundColor: Colors.navy, overflow: 'hidden' },
