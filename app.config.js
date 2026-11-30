@@ -1,13 +1,13 @@
 // Purpose strings shown by iOS before each permission (App Store guideline 5.1.1(ii)):
 // each one says what the access is for and gives a concrete example.
 const MICROPHONE_PERMISSION =
-  "MatiStore utilise le micro uniquement quand vous enregistrez un message vocal dans un chat, par exemple pour expliquer au support un problème de dépôt.";
+  "JM Services utilise le micro uniquement quand vous enregistrez un message vocal dans un chat, par exemple pour expliquer au support un problème de dépôt.";
 const CAMERA_PERMISSION =
-  "MatiStore utilise l'appareil photo pour prendre une photo à envoyer dans un chat, par exemple le reçu de votre paiement Mobile Money envoyé au support.";
+  "JM Services utilise l'appareil photo pour prendre une photo à envoyer dans un chat, par exemple le reçu de votre paiement Mobile Money envoyé au support.";
 const PHOTOS_PERMISSION =
-  "MatiStore accède à vos photos pour joindre une image à un message, par exemple la capture d'écran d'un paiement Mobile Money envoyée au support.";
+  "JM Services accède à vos photos pour joindre une image à un message, par exemple la capture d'écran d'un paiement Mobile Money envoyée au support.";
 const SAVE_PHOTOS_PERMISSION =
-  "MatiStore enregistre dans vos photos les images que vous choisissez de télécharger depuis un chat, par exemple un reçu envoyé par le support.";
+  "JM Services enregistre dans vos photos les images que vous choisissez de télécharger depuis un chat, par exemple un reçu envoyé par le support.";
 
 // iOS OAuth client (Google Cloud Console, type "iOS", bundle com.urbain-diligence.jm-services).
 // Until it is set, Google sign-in is hidden on iOS: the Google SDK crashes without it.
@@ -18,11 +18,11 @@ const googleIosUrlScheme = GOOGLE_IOS_CLIENT_ID
 
 export default ({ config }) => ({
     ...config,
-    name: "matistore",
-    slug: "matistore",
+    name: "JM Services",
+    slug: "jm-services",
     icon: "./assets/jm-icon.png",
     // Web build = single-page app (no server pre-render, which would load native modules on the server).
-    // Website: its own title and colours (the app name above is still Matistore's, to change with the branding).
+    // Website: its own title and colours.
     web: {
       ...config.web,
       output: "single",
@@ -94,8 +94,8 @@ export default ({ config }) => ({
       [
         "expo-notifications",
         {
-          icon: "./assets/matistore_push.png", // silhouette blanche sur fond transparent, PNG
-          color: "#000000", // ta couleur primaryGreen, utilisée comme fond du badge
+          icon: "./assets/jm-push.png", // white JM silhouette on transparent (Android status bar)
+          color: "#2F7BFF", // JM blue behind the small icon
           // sounds: ["./assets/notification-sound.wav"], // optionnel
         }
       ],
@@ -155,8 +155,9 @@ export default ({ config }) => ({
       ...(GOOGLE_IOS_CLIENT_ID ? { googleIosClientId: GOOGLE_IOS_CLIENT_ID } : {}),
       googleAndroidClientId:
         "75018713485-sifqq6legg6127vhuendp3a4lf8ot9bf.apps.googleusercontent.com",
+      // Expo project of JM Services (koufessi_roland/jm-services), not Matistore's.
       eas: {
-        projectId: "79f54627-7516-406b-b03f-af2718d5b85b"
+        projectId: "6c0b64f3-7e9e-4374-b17a-66bdb32c5c45"
       }
 
     }

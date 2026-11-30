@@ -6,8 +6,8 @@ import { Colors } from '@/constants/colors';
 import { Font } from '@/constants/fonts';
 import Constants from 'expo-constants';
 
-// Apple sign-in is switched off for now (iPhone not set up yet for JM Services). Set to true once the
-// Apple identifiers of JM Services exist: Services ID for the website (JM_APPLE_SERVICES_ID), bundle for iOS.
+// Apple sign-in: never in the phone apps (decided for JM Services). Website only, switched off for now:
+// set to true once a Services ID registered for jmservices.io exists (JM_APPLE_SERVICES_ID at build time).
 const APPLE_SIGN_IN_ENABLED = false;
 // Website: Apple sign-in needs a Services ID registered for this domain (JM_APPLE_SERVICES_ID at build time).
 const appleWebConfigured = APPLE_SIGN_IN_ENABLED && !!Constants.expoConfig?.extra?.appleServicesId;
@@ -23,7 +23,8 @@ type Props = {
 /** "ou" divider, then the Google and Apple buttons, shown exactly as before (same conditions per platform). */
 export function SocialAuthButtons({ mode, googleAvailable, googleLoading, onGoogle, onApple }: Props) {
   const signup = mode === 'signup';
-  const appleIos = APPLE_SIGN_IN_ENABLED && Platform.OS === 'ios';
+  // Phone apps: no Apple button, whatever APPLE_SIGN_IN_ENABLED says.
+  const appleIos = false;
   const appleShown = appleIos || (Platform.OS === 'web' && appleWebConfigured);
   // Nothing to offer (website without Google / Apple identifiers): no "ou" divider either.
   if (!googleAvailable && !appleShown) return null;

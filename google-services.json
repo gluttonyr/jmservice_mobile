@@ -1,21 +1,21 @@
 {
   "project_info": {
-    "project_number": "422873220684",
-    "project_id": "matistore-996c4",
-    "storage_bucket": "matistore-996c4.firebasestorage.app"
+    "project_number": "859502566483",
+    "project_id": "jmservices-33095",
+    "storage_bucket": "jmservices-33095.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:422873220684:android:49ce3564517a7e326d56e9",
+        "mobilesdk_app_id": "1:859502566483:android:e79fbb09c11b29ba033aa6",
         "android_client_info": {
-          "package_name": "com.urbain_diligence.matistore_mobile"
+          "package_name": "com.urbain_diligence.jm_services"
         }
       },
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyCMmrIfCfJcj0d_yJB3atfZM0if0N2_6U8"
+          "current_key": "AIzaSyC_h6pKtpm7dA_P_HKOClxBn9iU19xqm68"
         }
       ],
       "services": {

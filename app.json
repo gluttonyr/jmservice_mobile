@@ -1,11 +1,11 @@
 {
   "expo": {
-    "name": "matistore",
-    "slug": "matistore",
+    "name": "JM Services",
+    "slug": "jm-services",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/jm-icon.png",
-    "scheme": "matistoremobile",
+    "scheme": "jmservices",
     "userInterfaceStyle": "automatic",
     "ios": {
       "icon": "./assets/jm-icon.png",
@@ -19,7 +19,7 @@
     "android": {
       "package": "com.urbain_diligence.jm_services",
       "adaptiveIcon": {
-        "backgroundColor": "#000000",
+        "backgroundColor": "#060B1E",
         "foregroundImage": "./assets/jm-adaptive-icon.png"
       },
       "predictiveBackGestureEnabled": false,

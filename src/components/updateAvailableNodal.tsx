@@ -3,8 +3,6 @@ import { Colors, pick } from '@/constants/colors';
 import { Rocket, X } from 'lucide-react-native';
 import { Linking, Modal, Platform, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
-// ⚠️ À adapter avec vos identifiants réels
-const ANDROID_PACKAGE_NAME = 'com.matistore.app';
 const IOS_APP_ID = '0000000000'; // ID numérique App Store (pas le bundle id)
 
 function openStore() {
