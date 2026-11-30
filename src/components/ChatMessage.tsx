@@ -384,7 +384,7 @@ const st = StyleSheet.create({
   bubbleMe: { backgroundColor: Colors.blue, borderBottomRightRadius: 6 },
   bubbleOther: { backgroundColor: pick('#16224D', '#F1F4FB'), borderBottomLeftRadius: 6 },
   bubbleMeAdmin: { backgroundColor: '#0F7C83', borderBottomRightRadius: 6 },
-  bubbleOtherAdmin: { backgroundColor: '#13262E', borderBottomLeftRadius: 6 },
+  bubbleOtherAdmin: { backgroundColor: pick('#13262E', '#FFFFFF'), borderBottomLeftRadius: 6 },
 
   msgText: { fontFamily: Font.body, fontSize: 15, lineHeight: 21 },
   msgTextMe: { color: Colors.pureWhite },
@@ -401,7 +401,7 @@ const st = StyleSheet.create({
   deletedText: { color: Colors.textSecondary, fontFamily: Font.body, fontStyle: 'italic', fontSize: 14 },
 
   requestCard: { width: '100%', borderRadius: 24, overflow: 'hidden', borderWidth: 1.5, borderColor: 'rgba(255,194,51,0.45)', backgroundColor: pick('#111C3F', '#FFFFFF') },
-  requestCardAdmin: { backgroundColor: '#10262D' },
+  requestCardAdmin: { backgroundColor: pick('#10262D', '#F2F7F8') },
   requestHeader: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 14, paddingVertical: 11, backgroundColor: 'rgba(255,194,51,0.1)' },
   requestIcon: { width: 30, height: 30, borderRadius: 9, backgroundColor: Colors.gold, alignItems: 'center', justifyContent: 'center' },
   requestTitle: { flex: 1, color: Colors.goldText, fontFamily: Font.bodyBold, fontSize: 16 },

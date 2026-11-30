@@ -1,6 +1,6 @@
 import { OrbitBackground } from '@/components/orbit';
 import { UserAvatar } from '@/components/UserAvatar';
-import { Colors } from '@/constants/colors';
+import { Colors, pick, isLight, setThemePreference } from '@/constants/colors';
 import { Font } from '@/constants/fonts';
 import { Banniere } from '@/data_api/models/banniere.types';
 import { Discussion, DiscussionStatus } from '@/data_api/models/discussion.types';
@@ -23,8 +23,10 @@ import {
   ChevronRight,
   Crown,
   Image as ImageIcon,
+  Moon,
   Settings2,
   Shield,
+  Sun,
   Ticket,
 } from 'lucide-react-native';
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -44,9 +46,9 @@ const EMPTY_STATS: AdminDashboardStats = {
 type DiscussionCategory = 'deposit' | 'withdrawal' | 'support';
 
 const CATEGORY_CONFIG: Record<DiscussionCategory, { label: string; color: string; bg: string }> = {
-  deposit: { label: 'Dépôt', color: Colors.gold, bg: 'rgba(255,194,51,0.16)' },
-  withdrawal: { label: 'Retrait', color: '#FF9F6B', bg: 'rgba(255,140,80,0.16)' },
-  support: { label: 'Support', color: '#6FA8FF', bg: 'rgba(47,123,255,0.16)' },
+  deposit: { label: 'Dépôt', color: Colors.goldText, bg: 'rgba(255,194,51,0.16)' },
+  withdrawal: { label: 'Retrait', color: pick('#FF9F6B', '#C2551F'), bg: 'rgba(255,140,80,0.16)' },
+  support: { label: 'Support', color: pick('#6FA8FF', '#2563EB'), bg: 'rgba(47,123,255,0.16)' },
 };
 
 function getDiscussionCategory(discussion: Discussion): DiscussionCategory {
@@ -161,7 +163,7 @@ function CashDeskSwitches({ status, onChange }: { status: AdminCaptureStatus | n
               onValueChange={(value) => toggle(row.kind, value)}
               disabled={saving !== null}
               trackColor={{ false: 'rgba(255,107,107,0.45)', true: 'rgba(25,211,197,0.55)' }}
-              thumbColor={row.open ? Colors.admin : '#E8EDF7'}
+              thumbColor={row.open ? Colors.admin : pick('#E8EDF7', '#16215A')}
               accessibilityLabel={`${row.title} ${row.open ? 'ouverts' : 'fermés'}`}
             />
           )}
@@ -309,6 +311,14 @@ export default function AdminDashboard() {
             <Shield color={Colors.admin} size={12} />
             <Text style={styles.adminBadgeText}>ADMIN</Text>
           </View>
+          <TouchableOpacity
+            style={styles.themeButton}
+            onPress={() => setThemePreference(isLight ? 'dark' : 'light')}
+            accessibilityRole="button"
+            accessibilityLabel={isLight ? 'Passer en mode sombre' : 'Passer en mode clair'}
+          >
+            {isLight ? <Moon color={Colors.chrome} size={19} /> : <Sun color={Colors.admin} size={20} />}
+          </TouchableOpacity>
         </Animated.View>
 
         {/* ── Capture automatique ── */}
@@ -335,11 +345,11 @@ export default function AdminDashboard() {
 
           <View style={styles.countersRow}>
             <TouchableOpacity style={[styles.counter, styles.counterClaims]} onPress={openTransactions} activeOpacity={0.85}>
-              <Text style={[styles.counterNum, { color: '#FF8FCB' }]}>{counts.claims}</Text>
+              <Text style={[styles.counterNum, { color: pick('#FF8FCB', '#B8357C') }]}>{counts.claims}</Text>
               <Text style={styles.counterLabel}>{counts.claims > 1 ? 'réclamations à traiter' : 'réclamation à traiter'}</Text>
             </TouchableOpacity>
             <TouchableOpacity style={[styles.counter, styles.counterReconcile]} onPress={openTransactions} activeOpacity={0.85}>
-              <Text style={[styles.counterNum, { color: Colors.gold }]}>{counts.captureReconciliation}</Text>
+              <Text style={[styles.counterNum, { color: Colors.goldText }]}>{counts.captureReconciliation}</Text>
               <Text style={styles.counterLabel}>{counts.captureReconciliation > 1 ? 'dépôts à rapprocher' : 'dépôt à rapprocher'}</Text>
             </TouchableOpacity>
           </View>
@@ -358,13 +368,13 @@ export default function AdminDashboard() {
             </View>
             <View style={styles.moneyRow}>
               <View style={styles.moneyBox}>
-                <View style={styles.moneyLabelRow}><ArrowDownLeft color={Colors.gold} size={14} /><Text style={styles.moneyLabel}>Dépôts</Text></View>
-                <Text style={[styles.moneyValue, { color: Colors.gold }]} numberOfLines={1}>{formatFcfa(todayMoney?.depots.montant ?? 0)}</Text>
+                <View style={styles.moneyLabelRow}><ArrowDownLeft color={Colors.goldText} size={14} /><Text style={styles.moneyLabel}>Dépôts</Text></View>
+                <Text style={[styles.moneyValue, { color: Colors.goldText }]} numberOfLines={1}>{formatFcfa(todayMoney?.depots.montant ?? 0)}</Text>
                 <Text style={styles.moneyCount}>{todayMoney?.depots.nombre ?? 0} validé{(todayMoney?.depots.nombre ?? 0) > 1 ? 's' : ''}</Text>
               </View>
               <View style={styles.moneyBox}>
-                <View style={styles.moneyLabelRow}><ArrowUpRight color="#FF9F6B" size={14} /><Text style={styles.moneyLabel}>Retraits</Text></View>
-                <Text style={[styles.moneyValue, { color: '#FF9F6B' }]} numberOfLines={1}>{formatFcfa(todayMoney?.retraits.montant ?? 0)}</Text>
+                <View style={styles.moneyLabelRow}><ArrowUpRight color={pick('#FF9F6B', '#C2551F')} size={14} /><Text style={styles.moneyLabel}>Retraits</Text></View>
+                <Text style={[styles.moneyValue, { color: pick('#FF9F6B', '#C2551F') }]} numberOfLines={1}>{formatFcfa(todayMoney?.retraits.montant ?? 0)}</Text>
                 <Text style={styles.moneyCount}>{todayMoney?.retraits.nombre ?? 0} validé{(todayMoney?.retraits.nombre ?? 0) > 1 ? 's' : ''}</Text>
               </View>
             </View>
@@ -473,7 +483,7 @@ export default function AdminDashboard() {
                 activeOpacity={0.85}
               >
                 <BannerPreviewImage image={slide.image} style={styles.slidePreviewImage} />
-                <LinearGradient colors={['transparent', 'rgba(6,20,26,0.92)']} style={styles.slidePreviewGrad}>
+                <LinearGradient colors={['transparent', pick('rgba(6,20,26,0.92)', '#FFFFFF')]} style={styles.slidePreviewGrad}>
                   <Text style={styles.slidePreviewIndex}>{i + 1}</Text>
                   <Text style={styles.slidePreviewTitle} numberOfLines={1}>{slide.titre}</Text>
                 </LinearGradient>
@@ -530,7 +540,7 @@ export default function AdminDashboard() {
 const formatFcfa = (n: number) => `${Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ')} F`;
 
 const card = {
-  backgroundColor: 'rgba(14,34,41,0.92)',
+  backgroundColor: pick('rgba(14,34,41,0.92)', '#FFFFFF'),
   borderRadius: 28,
   borderWidth: 1,
   borderColor: Colors.adminBorder,
@@ -551,6 +561,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row', alignItems: 'center', gap: 5, paddingHorizontal: 9, paddingVertical: 6,
     borderRadius: 12, backgroundColor: 'rgba(25,211,197,0.14)',
   },
+  themeButton: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center', backgroundColor: Colors.adminCard, borderWidth: 1, borderColor: Colors.adminBorder },
   adminBadgeText: { color: Colors.admin, fontFamily: Font.bodyExtraBold, fontSize: 11, letterSpacing: 1.5 },
 
   section: { paddingHorizontal: 20, marginTop: 18 },
@@ -590,20 +601,20 @@ const styles = StyleSheet.create({
   usersCard: { ...card, padding: 18, gap: 14 },
   usersTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', gap: 10 },
   usersLabel: { color: Colors.textSecondary, fontFamily: Font.bodySemiBold, fontSize: 14 },
-  usersTotal: { color: Colors.pureWhite, fontFamily: Font.title, fontSize: 44, lineHeight: 52 },
+  usersTotal: { color: Colors.chrome, fontFamily: Font.title, fontSize: 44, lineHeight: 52 },
   usersLegend: { gap: 8, alignItems: 'flex-end', paddingTop: 10 },
   legendRow: { flexDirection: 'row', alignItems: 'center', gap: 7 },
   legendDot: { width: 10, height: 10, borderRadius: 5 },
   legendText: { color: Colors.chrome, fontFamily: Font.bodyMedium, fontSize: 15 },
   chipsRow: { flexDirection: 'row', gap: 8 },
-  chip: { flex: 1, alignItems: 'center', backgroundColor: 'rgba(23,48,56,0.8)', borderRadius: 18, paddingVertical: 10 },
+  chip: { flex: 1, alignItems: 'center', backgroundColor: pick('rgba(23,48,56,0.8)', '#E6F1F2'), borderRadius: 18, paddingVertical: 10 },
   chipNum: { color: Colors.chrome, fontFamily: Font.bodyExtraBold, fontSize: 17 },
   chipLabel: { color: Colors.textSecondary, fontFamily: Font.body, fontSize: 12 },
 
   // Activity
   liveIndicator: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   liveDot: { width: 9, height: 9, borderRadius: 5, backgroundColor: '#FF5A5F' },
-  liveText: { color: '#FF8A8A', fontFamily: Font.bodyBold, fontSize: 14 },
+  liveText: { color: pick('#FF8A8A', '#D93A3F'), fontFamily: Font.bodyBold, fontSize: 14 },
   activityRow: { ...card, flexDirection: 'row', alignItems: 'center', gap: 12, padding: 12, borderRadius: 24, marginBottom: 8 },
   activityAvatar: { width: 48, height: 48, borderRadius: 16, alignItems: 'center', justifyContent: 'center' },
   activityPhoto: { borderRadius: 16 },
@@ -648,7 +659,7 @@ const styles = StyleSheet.create({
   moneyHeader: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   moneyLink: { color: Colors.admin, fontFamily: Font.bodyBold, fontSize: 12 },
   moneyRow: { flexDirection: 'row', gap: 10 },
-  moneyBox: { flex: 1, padding: 12, borderRadius: 18, backgroundColor: 'rgba(6,20,26,0.7)', borderWidth: 1, borderColor: Colors.adminBorder, gap: 2 },
+  moneyBox: { flex: 1, padding: 12, borderRadius: 18, backgroundColor: pick('rgba(6,20,26,0.7)', '#F2F7F8'), borderWidth: 1, borderColor: Colors.adminBorder, gap: 2 },
   moneyLabelRow: { flexDirection: 'row', alignItems: 'center', gap: 5 },
   moneyLabel: { color: Colors.textSecondary, fontFamily: Font.bodySemiBold, fontSize: 12 },
   moneyValue: { fontFamily: Font.title, fontSize: 21 },

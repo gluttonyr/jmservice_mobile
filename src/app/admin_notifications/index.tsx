@@ -1,7 +1,7 @@
 import { useWideWeb } from '@/hooks/useWideWeb';
 import { webSidebarStyles } from '@/components/webSidebarStyles';
 import { Font } from '@/constants/fonts';
-import { Colors } from '@/constants/colors';
+import { Colors, pick } from '@/constants/colors';
 import { getApiErrorMessage } from '@/data_api/lib/logger';
 import { notificationService } from '@/data_api/services/notificationService';
 import { router } from 'expo-router';
@@ -273,7 +273,7 @@ const styles = StyleSheet.create({
   },
   messageInput: { minHeight: 140, maxHeight: 240 },
   imagePickerButton: { minHeight: 48, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 9, borderRadius: 12, borderWidth: 1, borderColor: 'rgba(25,211,197,0.35)', backgroundColor: 'rgba(25,211,197,0.08)', marginBottom: 20 },
-  imagePickerText: { fontFamily: Font.bodyBold, color: '#C4B5FD', fontSize: 12 },
+  imagePickerText: { fontFamily: Font.bodyBold, color: pick('#C4B5FD', '#7C3AED'), fontSize: 12 },
   imagePreviewWrap: { height: 180, borderRadius: 12, overflow: 'hidden', marginBottom: 20, position: 'relative' },
   imagePreview: { width: '100%', height: '100%', resizeMode: 'cover' },
   removeImageButton: { position: 'absolute', top: 8, right: 8, width: 32, height: 32, alignItems: 'center', justifyContent: 'center', borderRadius: 16, backgroundColor: 'rgba(0,0,0,0.65)' },
@@ -289,5 +289,5 @@ const styles = StyleSheet.create({
     marginTop: 8,
   },
   sendButtonDisabled: { opacity: 0.65 },
-  sendButtonText: { fontFamily: Font.bodyExtraBold, color: '#171321', fontSize: 13 },
+  sendButtonText: { fontFamily: Font.bodyExtraBold, color: pick('#171321', '#F5F1FB'), fontSize: 13 },
 });

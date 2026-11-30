@@ -10,7 +10,7 @@ import { StartAtRoot } from '@/components/StartAtRoot';
 import { useFrameworkReady } from '@/hooks/useFrameworkReady';
 import { useVersionCheck } from '@/hooks/useVersionChech';
 import { useWideWeb } from '@/hooks/useWideWeb';
-import { Colors } from '@/constants/colors';
+import { Colors, isLight } from '@/constants/colors';
 
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { DarkTheme, Stack, ThemeProvider, type ErrorBoundaryProps } from 'expo-router';
@@ -135,7 +135,7 @@ export default function RootLayout() {
             </Stack>
             </WebTheme>
 
-          <StatusBar style="light" />
+          <StatusBar style={isLight ? 'dark' : 'light'} />
           <Toast />
 
           {/* Placé au niveau racine : s'affiche par-dessus n'importe quel écran */}

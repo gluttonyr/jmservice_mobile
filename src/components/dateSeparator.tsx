@@ -30,7 +30,7 @@ const st = StyleSheet.create({
     shadowOffset: { width: 0, height: 2 },
     elevation: 2,
   },
-  pillAdmin: { backgroundColor: '#13303A' },
+  pillAdmin: { backgroundColor: pick('#13303A', '#DDEFF0') },
   text: {
     color: Colors.chrome,
     fontFamily: Font.bodyBold,

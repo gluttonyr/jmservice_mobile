@@ -6,7 +6,7 @@ import { ChatBackground } from '@/components/ChatBackground';
 import { UserAvatar } from '@/components/UserAvatar';
 
 import { Font } from '@/constants/fonts';
-import { Colors } from '@/constants/colors';
+import { Colors, pick } from '@/constants/colors';
 import { MessageType } from '@/data_api/models/message.types';
 import { useAudioRecorder } from '@/hooks/useAudioRecorder';
 import { useChat } from '@/hooks/useChat';
@@ -45,21 +45,21 @@ const CATEGORY_CONFIG: Record<
 > = {
   deposit: {
     label: 'Dépôt',
-    color: Colors.gold,
+    color: Colors.goldText,
     bg: 'rgba(255,194,51,0.14)',
-    icon: <ArrowDownToLine color={Colors.gold} size={18} />,
+    icon: <ArrowDownToLine color={Colors.goldText} size={18} />,
   },
   withdrawal: {
     label: 'Retrait',
-    color: '#F59E0B',
+    color: pick('#F59E0B', '#C27800'),
     bg: 'rgba(245,158,11,0.1)',
-    icon: <ArrowUpFromLine color="#F59E0B" size={18} />,
+    icon: <ArrowUpFromLine color={pick('#F59E0B', '#C27800')} size={18} />,
   },
   support: {
     label: 'Support',
-    color: '#38BDF8',
+    color: pick('#38BDF8', '#0284C7'),
     bg: 'rgba(56,189,248,0.1)',
-    icon: <HeadphonesIcon color="#38BDF8" size={18} />,
+    icon: <HeadphonesIcon color={pick('#38BDF8', '#0284C7')} size={18} />,
   },
 };
 
@@ -331,7 +331,7 @@ const styles = StyleSheet.create({
   loader: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   emptyWrap: { flex: 1, alignItems: 'center', paddingTop: 80 },
   emptyText: { fontFamily: Font.body, color: Colors.textSecondary, fontSize: 14 },
-  header: { flexDirection: 'row', alignItems: 'center', paddingBottom: 14, paddingHorizontal: 14, backgroundColor: 'rgba(6,18,24,0.97)', borderBottomWidth: 1, borderBottomColor: Colors.adminBorder, gap: 10 },
+  header: { flexDirection: 'row', alignItems: 'center', paddingBottom: 14, paddingHorizontal: 14, backgroundColor: pick('rgba(6,18,24,0.97)', 'rgba(255,255,255,0.97)'), borderBottomWidth: 1, borderBottomColor: Colors.adminBorder, gap: 10 },
   backBtn: { padding: 4 },
   catIconWrap: { width: 48, height: 48, borderRadius: 24, alignItems: 'center', justifyContent: 'center' },
   headerInfo: { flex: 1 },
@@ -342,14 +342,14 @@ const styles = StyleSheet.create({
   headerStatus: { fontFamily: Font.body, color: Colors.admin, fontSize: 11 },
   transactionsButton: { width: 52, height: 52, alignItems: 'center', justifyContent: 'center', borderRadius: 18, backgroundColor: 'rgba(25,211,197,0.1)', borderWidth: 1, borderColor: 'rgba(25,211,197,0.35)' },
   msgList: { padding: 16, gap: 6, paddingBottom: 8 },
-  quickToggleRow: { paddingHorizontal: 12, paddingTop: 8, backgroundColor: 'rgba(6,18,24,0.97)' },
+  quickToggleRow: { paddingHorizontal: 12, paddingTop: 8, backgroundColor: pick('rgba(6,18,24,0.97)', 'rgba(255,255,255,0.97)') },
   quickToggleBtn: { flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'flex-start', paddingHorizontal: 12, paddingVertical: 7, borderRadius: 14, borderWidth: 1, borderColor: Colors.adminBorder, backgroundColor: Colors.adminCard },
   quickToggleBtnActive: {
     borderColor: 'rgba(25,211,197,0.4)',
     backgroundColor: 'rgba(25,211,197,0.1)',
   },
   quickToggleText: { fontFamily: Font.bodySemiBold, color: Colors.textSecondary, fontSize: 13 },
-  quickRepliesContainer: { backgroundColor: 'rgba(6,18,24,0.97)', borderTopWidth: 1, borderTopColor: Colors.adminBorder, padding: 14, gap: 10 },
+  quickRepliesContainer: { backgroundColor: pick('rgba(6,18,24,0.97)', 'rgba(255,255,255,0.97)'), borderTopWidth: 1, borderTopColor: Colors.adminBorder, padding: 14, gap: 10 },
   quickRepliesHeader: {
     flexDirection: 'row',
     justifyContent: 'space-between',

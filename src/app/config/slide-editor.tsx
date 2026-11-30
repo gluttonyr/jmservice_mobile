@@ -12,7 +12,7 @@
  */
 
 import { Font } from '@/constants/fonts';
-import { Colors } from '@/constants/colors';
+import { Colors, pick } from '@/constants/colors';
 import { getApiErrorMessage } from '@/data_api/lib/logger';
 import { banniereService } from '@/data_api/services/banniereService';
 import { useFileUrl } from '@/hooks/useFileUrl';
@@ -512,8 +512,8 @@ export default function SlideEditorScreen() {
                       <View style={styles.fieldGroup}>
                         <View style={styles.fieldLabelRow}>
                           <View style={styles.fieldLabel}>
-                            <Link color="#38BDF8" size={12} />
-                            <Text style={[styles.fieldLabelText, { color: '#38BDF8' }]}>
+                            <Link color={pick('#38BDF8', '#0284C7')} size={12} />
+                            <Text style={[styles.fieldLabelText, { color: pick('#38BDF8', '#0284C7') }]}>
                               Lien / Destination
                             </Text>
                           </View>
@@ -545,7 +545,7 @@ export default function SlideEditorScreen() {
                         onPress={() => deleteSlide(slide.id)}
                         activeOpacity={0.8}
                       >
-                        <Trash2 color="#F87171" size={14} />
+                        <Trash2 color={pick('#F87171', '#DC2626')} size={14} />
                         <Text style={styles.deleteBtnText}>Supprimer cette bannière</Text>
                       </TouchableOpacity>
                     </View>
@@ -815,7 +815,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: 'rgba(56,189,248,0.25)',
   },
-  presetBtnText: { fontFamily: Font.bodyBold, color: '#38BDF8', fontSize: 10 },
+  presetBtnText: { fontFamily: Font.bodyBold, color: pick('#38BDF8', '#0284C7'), fontSize: 10 },
 
   deleteBtn: {
     flexDirection: 'row',
@@ -829,7 +829,7 @@ const styles = StyleSheet.create({
     borderColor: 'rgba(248,113,113,0.2)',
     marginTop: 4,
   },
-  deleteBtnText: { fontFamily: Font.bodyBold, color: '#F87171', fontSize: 13 },
+  deleteBtnText: { fontFamily: Font.bodyBold, color: pick('#F87171', '#DC2626'), fontSize: 13 },
 
   // Add slide
   addSlideBtn: {

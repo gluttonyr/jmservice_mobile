@@ -1,5 +1,5 @@
 import { Font } from '@/constants/fonts';
-import { Colors } from '@/constants/colors';
+import { Colors, pick } from '@/constants/colors';
 import { Categorie } from '@/data_api/models/categorie.types';
 import { Evenement } from '@/data_api/models/evenement.types';
 import { categorieService } from '@/data_api/services/categorieService';
@@ -42,7 +42,7 @@ function EventCoverImage({ coverImage, style }: { coverImage?: string | null; st
   const uri = useFileUrl('events', coverImage);
   if (!uri) {
     return (
-      <LinearGradient colors={['#0F4A50', '#0A1F26']} style={[style, { alignItems: 'center', justifyContent: 'center' }]}>
+      <LinearGradient colors={[pick('#0F4A50', '#D4EEEC'), pick('#0A1F26', '#F2F7F8')]} style={[style, { alignItems: 'center', justifyContent: 'center' }]}>
         <Trophy color="rgba(25,211,197,0.25)" size={90} strokeWidth={1.6} />
       </LinearGradient>
     );
@@ -370,7 +370,7 @@ export default function AdminEventsScreen() {
                     </View>
                     {expired && (
                       <View style={styles.expiredBadge}>
-                        <AlertTriangle color="#ff4d4d" size={11} />
+                        <AlertTriangle color={pick('#ff4d4d', '#E03E3E')} size={11} />
                         <Text style={styles.expiredBadgeText}>Expiré</Text>
                       </View>
                     )}
@@ -393,7 +393,7 @@ export default function AdminEventsScreen() {
                           <Text style={styles.editBtnText}>Modifier</Text>
                         </TouchableOpacity>
                         <TouchableOpacity style={styles.deleteBtn} onPress={() => handleDeleteEvent(item.trackingId)}>
-                          <Trash2 color="#ff4d4d" size={15} />
+                          <Trash2 color={pick('#ff4d4d', '#E03E3E')} size={15} />
                           <Text style={styles.deleteBtnText}>Supprimer</Text>
                         </TouchableOpacity>
                       </View>
@@ -439,7 +439,7 @@ export default function AdminEventsScreen() {
                         <Pencil color={Colors.admin} size={15} />
                       </TouchableOpacity>
                       <TouchableOpacity style={styles.catDeleteBtn} onPress={() => handleDeleteCat(item)}>
-                        <Trash2 color="#ff4d4d" size={15} />
+                        <Trash2 color={pick('#ff4d4d', '#E03E3E')} size={15} />
                       </TouchableOpacity>
                     </View>
                   </View>
@@ -587,10 +587,10 @@ const styles = StyleSheet.create({
   eventFilterChipExpiredActive: { backgroundColor: 'rgba(255,77,77,0.12)', borderColor: 'rgba(255,77,77,0.4)' },
   eventFilterText: { fontFamily: Font.bodyBold, color: Colors.textSecondary, fontSize: 12, flexShrink: 0 },
   eventFilterTextActive: { color: Colors.admin },
-  eventFilterTextExpiredActive: { color: '#ff4d4d' },
+  eventFilterTextExpiredActive: { color: pick('#ff4d4d', '#E03E3E') },
   eventFilterCount: {
     minWidth: 20, height: 20, borderRadius: 10,
-    backgroundColor: 'rgba(255,255,255,0.07)',
+    backgroundColor: pick('rgba(255,255,255,0.07)', 'rgba(14,60,70,0.06)'),
     alignItems: 'center', justifyContent: 'center',
     paddingHorizontal: 5,
   },
@@ -628,7 +628,7 @@ const styles = StyleSheet.create({
     borderRadius: 6, paddingHorizontal: 10, paddingVertical: 4,
     borderWidth: 1, borderColor: 'rgba(255,77,77,0.4)',
   },
-  expiredBadgeText: { fontFamily: Font.bodyBold, color: '#ff4d4d', fontSize: 11 },
+  expiredBadgeText: { fontFamily: Font.bodyBold, color: pick('#ff4d4d', '#E03E3E'), fontSize: 11 },
   cardContent: { padding: 14, gap: 8 },
   cardTitle: { fontFamily: Font.bodyExtraBold, color: Colors.white, fontSize: 16 },
   cardDesc: { fontFamily: Font.body, color: Colors.textSecondary, fontSize: 13, lineHeight: 19 },
@@ -652,7 +652,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(255,77,77,0.08)',
     borderWidth: 1, borderColor: 'rgba(255,77,77,0.2)',
   },
-  deleteBtnText: { fontFamily: Font.bodyBold, color: '#ff4d4d', fontSize: 13 },
+  deleteBtnText: { fontFamily: Font.bodyBold, color: pick('#ff4d4d', '#E03E3E'), fontSize: 13 },
 
   // ── Category card ──
   catCard: {
@@ -711,7 +711,7 @@ const styles = StyleSheet.create({
   modalTitle: { fontFamily: Font.bodyExtraBold, color: Colors.white, fontSize: 17 },
   modalCloseBtn: {
     width: 32, height: 32, borderRadius: 16,
-    backgroundColor: 'rgba(255,255,255,0.07)',
+    backgroundColor: pick('rgba(255,255,255,0.07)', 'rgba(14,60,70,0.06)'),
     alignItems: 'center', justifyContent: 'center',
   },
   modalLabel: { fontFamily: Font.bodySemiBold, color: Colors.textSecondary, fontSize: 13 },
@@ -722,7 +722,7 @@ const styles = StyleSheet.create({
     color: Colors.white, fontSize: 15,
   },
   modalInputError: { borderColor: '#ff4d4d' },
-  modalErrorText: { fontFamily: Font.bodySemiBold, color: '#ff4d4d', fontSize: 12, marginTop: -8 },
+  modalErrorText: { fontFamily: Font.bodySemiBold, color: pick('#ff4d4d', '#E03E3E'), fontSize: 12, marginTop: -8 },
   modalActions: { flexDirection: 'row', gap: 10, marginTop: 4 },
   modalCancelBtn: {
     flex: 1, paddingVertical: 13, borderRadius: 12,

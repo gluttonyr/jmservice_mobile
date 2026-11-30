@@ -16,7 +16,7 @@ import Badge from '@/components/ui/Badge';
 import JMLogo from '@/components/ui/JMLogo';
 import { Font } from '@/constants/fonts';
 import { OrbitBackdropContext, OrbitBackground } from '@/components/orbit';
-import { Colors } from '@/constants/colors';
+import { Colors, pick } from '@/constants/colors';
 import { usePushNotificationRegistration } from '@/hooks/usePushNotificationRegistration';
 import { useAdminNotificationCapture } from '@/hooks/useAdminNotificationCapture';
 import { useForumHasNew } from '@/hooks/useForumHasNew';
@@ -162,7 +162,7 @@ const styles = StyleSheet.create({
   page: { flex: 1 },
   tabBar: {
     flexDirection: 'row',
-    backgroundColor: '#061218',
+    backgroundColor: pick('#061218', '#EEF5F6'),
     borderTopWidth: 1,
     borderTopColor: Colors.adminBorder,
     paddingTop: 12,

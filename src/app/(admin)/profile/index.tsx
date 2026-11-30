@@ -1,5 +1,5 @@
 import { Font } from '@/constants/fonts';
-import { Colors } from '@/constants/colors';
+import { Colors, pick } from '@/constants/colors';
 import { User as UserModel, UserRole } from '@/data_api/models/user.types';
 import { userService } from '@/data_api/services/userService';
 import { useAuth } from '@/hooks/useAuth';
@@ -276,9 +276,9 @@ export default function ProfilePage() {
 
         {/* ── Déconnexion ── */}
         <TouchableOpacity style={styles.logoutBtn} onPress={logout} activeOpacity={0.75}>
-          <LogOut color="#FF6B6B" size={18} />
+          <LogOut color={pick('#FF6B6B', '#E5484D')} size={18} />
           <Text style={styles.logoutText}>Se déconnecter</Text>
-          <ChevronRight color="#FF6B6B" size={16} style={{ marginLeft: 'auto' }} />
+          <ChevronRight color={pick('#FF6B6B', '#E5484D')} size={16} style={{ marginLeft: 'auto' }} />
         </TouchableOpacity>
       </ScrollView>
     </KeyboardAvoidingView>
@@ -464,5 +464,5 @@ const styles = StyleSheet.create({
     paddingHorizontal: 18,
     paddingVertical: 15,
   },
-  logoutText: { fontFamily: Font.bodyBold, color: '#FF6B6B', fontSize: 15 },
+  logoutText: { fontFamily: Font.bodyBold, color: pick('#FF6B6B', '#E5484D'), fontSize: 15 },
 });

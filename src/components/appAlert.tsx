@@ -138,7 +138,7 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
   },
   cardClient: { backgroundColor: pick('#111C3F', '#FFFFFF'), borderColor: pick('rgba(120,150,230,0.28)', 'rgba(40,70,150,0.2)') },
-  cardAdmin: { backgroundColor: '#0E2229', borderColor: 'rgba(25,211,197,0.35)' },
+  cardAdmin: { backgroundColor: pick('#0E2229', '#FFFFFF'), borderColor: 'rgba(25,211,197,0.35)' },
   accentBar: { position: 'absolute', top: 0, left: 0, right: 0, height: 4 },
   title: { color: Colors.chrome, fontFamily: Font.title, fontSize: 21, lineHeight: 27 },
   message: { color: Colors.textSecondary, fontFamily: Font.body, fontSize: 15, lineHeight: 22, marginTop: 10 },

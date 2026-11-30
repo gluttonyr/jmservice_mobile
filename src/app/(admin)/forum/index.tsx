@@ -7,7 +7,7 @@ import { ConnectionErrorState } from '@/components/ui/ConnectionErrorState';
 import { ChatBackground } from '@/components/ChatBackground';
 
 import { Font } from '@/constants/fonts';
-import { Colors } from '@/constants/colors';
+import { Colors, pick, isLight } from '@/constants/colors';
 import type { Discussion } from '@/data_api/models/discussion.types';
 import { getApiErrorMessage } from '@/data_api/lib/logger';
 import { useAudioRecorder } from '@/hooks/useAudioRecorder';
@@ -181,7 +181,7 @@ useEffect(() => {
       behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
     >
       <ChatBackground variant="forum" backgroundColor={Colors.adminBg} />
-      <StatusBar barStyle="light-content" />
+      <StatusBar barStyle={isLight ? 'dark-content' : 'light-content'} />
 
       {/* ── Header ── */}
       <View style={styles.header}>
@@ -213,7 +213,7 @@ useEffect(() => {
         </View>
         <View style={[styles.statCard, locked && styles.statCardLocked]}>
           {locked
-            ? <Lock color="#F87171" size={14} />
+            ? <Lock color={pick('#F87171', '#DC2626')} size={14} />
             : <Unlock color={Colors.admin} size={14} />}
           <Text style={[styles.statLabel, { marginTop: 3, color: locked ? '#F87171' : Colors.admin }]}>
             {locked ? 'Verrouillé' : 'Ouvert'}
@@ -226,7 +226,7 @@ useEffect(() => {
         <View style={styles.settingsPanel}>
           <View style={styles.settingRow}>
             <View style={styles.settingInfo}>
-              {locked ? <Lock color="#F87171" size={16} /> : <Unlock color={Colors.admin} size={16} />}
+              {locked ? <Lock color={pick('#F87171', '#DC2626')} size={16} /> : <Unlock color={Colors.admin} size={16} />}
               <Text style={styles.settingLabel}>
                 {locked ? 'Forum verrouillé' : 'Forum ouvert'}
               </Text>
@@ -247,7 +247,7 @@ useEffect(() => {
       {/* ── Pinned bar ── */}
       {pinnedMessage && (
         <View style={styles.pinnedBar}>
-          <Pin color="#F59E0B" size={13} />
+          <Pin color={pick('#F59E0B', '#C27800')} size={13} />
           <View style={{ flex: 1 }}>
             <Text style={styles.pinnedBarLabel}>Épinglé</Text>
             <Text style={styles.pinnedBarText} numberOfLines={1}>{pinnedMessage.contenu}</Text>
@@ -453,9 +453,9 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1,
     borderBottomColor: 'rgba(245,158,11,0.15)',
   },
-  pinnedBarLabel: { fontFamily: Font.bodyBold, color: '#F59E0B', fontSize: 10 },
+  pinnedBarLabel: { fontFamily: Font.bodyBold, color: pick('#F59E0B', '#C27800'), fontSize: 10 },
   pinnedBarText: { fontFamily: Font.body, color: Colors.textSecondary, fontSize: 12, marginTop: 1 },
-  unpinLink: { fontFamily: Font.bodyBold, color: '#F59E0B', fontSize: 11 },
+  unpinLink: { fontFamily: Font.bodyBold, color: pick('#F59E0B', '#C27800'), fontSize: 11 },
 
   msgList: { padding: 16, gap: 6, paddingBottom: 8 },
 

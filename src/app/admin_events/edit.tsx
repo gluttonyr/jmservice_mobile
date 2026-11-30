@@ -38,7 +38,7 @@ export default function EditEventScreen() {
   if (loading) {
     return (
       <View style={styles.center}>
-        <ActivityIndicator color={Colors.primaryGreen} size="large" />
+        <ActivityIndicator color={Colors.goldText} size="large" />
       </View>
     );
   }

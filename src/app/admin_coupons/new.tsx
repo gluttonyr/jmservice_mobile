@@ -1,6 +1,6 @@
 import { shareCoupon } from '@/components/coupons/CouponTicket';
 import { webSidebarStyles } from '@/components/webSidebarStyles';
-import { Colors } from '@/constants/colors';
+import { Colors, pick } from '@/constants/colors';
 import { Font } from '@/constants/fonts';
 import { getApiErrorMessage } from '@/data_api/lib/logger';
 import type { Bookmaker } from '@/data_api/models/bookmaker.types';
@@ -38,7 +38,7 @@ export default function NewCouponScreen() {
     bookmakerService.getAll().then(setBookmakers).catch(() => setBookmakers([]));
   }, []);
 
-  const pick = async () => {
+  const pickImage = async () => {
     try {
       const result = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ['images'], quality: 0.85 });
       if (result.canceled || !result.assets[0]) return;
@@ -95,7 +95,7 @@ export default function NewCouponScreen() {
         contentContainerStyle={[{ padding: 20, paddingBottom: insets.bottom + 32, gap: 14 }, wide && webSidebarStyles.readable]}
         keyboardShouldPersistTaps="handled"
       >
-        <TouchableOpacity style={s.picker} onPress={() => void pick()} activeOpacity={0.85} accessibilityRole="button" accessibilityLabel="Ajouter la capture du coupon">
+        <TouchableOpacity style={s.picker} onPress={() => void pickImage()} activeOpacity={0.85} accessibilityRole="button" accessibilityLabel="Ajouter la capture du coupon">
           {localUri ? (
             <>
               <Image source={{ uri: localUri }} style={StyleSheet.absoluteFill} resizeMode="cover" />
@@ -153,7 +153,7 @@ export default function NewCouponScreen() {
             <Text style={s.notifyTitle}>Prévenir tous les clients</Text>
             <Text style={s.notifySub}>Notification « Nouveau coupon du jour » sur leur téléphone et dans l’application</Text>
           </View>
-          <Switch value={notify} onValueChange={setNotify} trackColor={{ false: '#2A3A3F', true: Colors.admin }} thumbColor={Colors.pureWhite} accessibilityLabel="Prévenir tous les clients" />
+          <Switch value={notify} onValueChange={setNotify} trackColor={{ false: pick('#2A3A3F', '#C9D6D9'), true: Colors.admin }} thumbColor={Colors.pureWhite} accessibilityLabel="Prévenir tous les clients" />
         </View>
 
         {!!problem && <Text style={s.problem}>{problem}</Text>}
@@ -193,7 +193,7 @@ const s = StyleSheet.create({
   notify: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 12, borderRadius: 14, backgroundColor: Colors.adminCard, borderWidth: 1, borderColor: Colors.adminBorder },
   notifyTitle: { color: Colors.white, fontFamily: Font.bodyBold, fontSize: 14 },
   notifySub: { color: Colors.textSecondary, fontFamily: Font.body, fontSize: 11 },
-  problem: { color: '#FFB020', fontFamily: Font.bodySemiBold, fontSize: 13 },
+  problem: { color: pick('#FFB020', '#C27800'), fontFamily: Font.bodySemiBold, fontSize: 13 },
   secondary: { height: 54, paddingHorizontal: 14, borderRadius: 14, borderWidth: 1, borderColor: Colors.adminBorder, alignItems: 'center', justifyContent: 'center' },
   secondaryText: { color: Colors.white, fontFamily: Font.bodyExtraBold, fontSize: 14 },
   primary: { flex: 1, height: 54, borderRadius: 14, backgroundColor: Colors.admin, alignItems: 'center', justifyContent: 'center' },

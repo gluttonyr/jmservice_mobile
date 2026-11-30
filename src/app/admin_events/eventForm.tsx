@@ -8,7 +8,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import * as ImagePicker from 'expo-image-picker';
 import { Calendar, ChevronLeft, ChevronDown, ImagePlus, X } from 'lucide-react-native';
 import { Font } from '@/constants/fonts';
-import { Colors } from '@/constants/colors';
+import { Colors, pick } from '@/constants/colors';
 import { Categorie } from '@/data_api/models/categorie.types';
 import { categorieService } from '@/data_api/services/categorieService';
 import { getApiErrorMessage } from '@/data_api/lib/logger';
@@ -420,7 +420,7 @@ const styles = StyleSheet.create({
   },
   backBtn: {
     width: 38, height: 38, borderRadius: 19,
-    backgroundColor: 'rgba(255,255,255,0.07)',
+    backgroundColor: pick('rgba(255,255,255,0.07)', 'rgba(14,60,70,0.06)'),
     alignItems: 'center', justifyContent: 'center',
     borderWidth: 1, borderColor: Colors.adminBorder,
   },
@@ -487,7 +487,7 @@ const styles = StyleSheet.create({
   },
   inputError: { borderColor: '#ff4d4d' },
   textarea: { minHeight: 100 },
-  errorText: { fontFamily: Font.bodySemiBold, color: '#ff4d4d', fontSize: 12, marginTop: -4 },
+  errorText: { fontFamily: Font.bodySemiBold, color: pick('#ff4d4d', '#E03E3E'), fontSize: 12, marginTop: -4 },
 
   dateInput: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   dateInputText: { fontFamily: Font.body, color: Colors.white, fontSize: 14 },

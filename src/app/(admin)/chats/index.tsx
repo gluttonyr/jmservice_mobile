@@ -1,7 +1,7 @@
 import { UserAvatar } from '@/components/UserAvatar';
 import { ConnectionErrorState } from '@/components/ui/ConnectionErrorState';
 import { Font } from '@/constants/fonts';
-import { Colors } from '@/constants/colors';
+import { Colors, pick, isLight } from '@/constants/colors';
 import { AdminDiscussionCategory, Discussion, DiscussionStatus, DiscussionType } from '@/data_api/models/discussion.types';
 import { getApiErrorMessage } from '@/data_api/lib/logger';
 import { discussionService } from '@/data_api/services/discussionService';
@@ -65,7 +65,7 @@ const CATEGORIES: {
       key: 'unread',
       label: 'Non lu',
       icon: <MailWarning color="#fff" size={14} />,
-      color: '#F87171',
+      color: pick('#F87171', '#DC2626'),
       bg: 'rgba(248,113,113,0.12)',
     },
     {
@@ -79,14 +79,14 @@ const CATEGORIES: {
       key: 'retrait',
       label: 'Retrait',
       icon: <ArrowUpFromLine color="#fff" size={14} />,
-      color: '#F59E0B',
+      color: pick('#F59E0B', '#C27800'),
       bg: 'rgba(245,158,11,0.12)',
     },
     {
       key: 'support',
       label: 'Support',
       icon: <HeadphonesIcon color="#fff" size={14} />,
-      color: '#38BDF8',
+      color: pick('#38BDF8', '#0284C7'),
       bg: 'rgba(56,189,248,0.12)',
     },
   ];
@@ -101,13 +101,13 @@ const TYPE_CONFIG: Record<
     bg: 'rgba(25,211,197,0.1)',
   },
   [DiscussionType.SUPPORT]: {
-    icon: <HeadphonesIcon color="#38BDF8" size={18} />,
-    color: '#38BDF8',
+    icon: <HeadphonesIcon color={pick('#38BDF8', '#0284C7')} size={18} />,
+    color: pick('#38BDF8', '#0284C7'),
     bg: 'rgba(56,189,248,0.1)',
   },
   [DiscussionType.FORUM]: {
     icon: <MessageCircle color="#CE93D8" size={18} />,
-    color: '#CE93D8',
+    color: pick('#CE93D8', '#8E44AD'),
     bg: 'rgba(206,147,216,0.1)',
   },
 };
@@ -124,12 +124,12 @@ const STATUS_CONFIG: Record<
   },
   [DiscussionStatus.RETRAIT]: {
     label: 'Retrait',
-    color: '#F59E0B',
+    color: pick('#F59E0B', '#C27800'),
     bg: 'rgba(245,158,11,0.12)',
   },
   [DiscussionStatus.AUTRE]: {
     label: 'Autre',
-    color: '#38BDF8',
+    color: pick('#38BDF8', '#0284C7'),
     bg: 'rgba(56,189,248,0.12)',
   },
 };
@@ -312,7 +312,7 @@ export default function AdminChatsScreen() {
 
   return (
     <View style={styles.container}>
-      <StatusBar barStyle="light-content" />
+      <StatusBar barStyle={isLight ? 'dark-content' : 'light-content'} />
 
       {/* ── Header ── */}
       <View style={styles.header}>
@@ -326,7 +326,7 @@ export default function AdminChatsScreen() {
           </View>
           {pendingCount > 0 && (
             <View style={styles.alertBanner}>
-              <AlertCircle color="#F59E0B" size={16} />
+              <AlertCircle color={pick('#F59E0B', '#C27800')} size={16} />
               <Text style={styles.alertText}>{pendingCount} dépôts/retraits</Text>
             </View>
           )}
@@ -665,7 +665,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     paddingVertical: 6,
   },
-  alertText: { fontFamily: Font.bodyBold, color: '#F59E0B', fontSize: 12 },
+  alertText: { fontFamily: Font.bodyBold, color: pick('#F59E0B', '#C27800'), fontSize: 12 },
 
   statsRow: { flexDirection: 'row', gap: 10 },
   statCard: {
@@ -737,7 +737,7 @@ const styles = StyleSheet.create({
     minWidth: 18,
     height: 18,
     borderRadius: 9,
-    backgroundColor: 'rgba(255,255,255,0.07)',
+    backgroundColor: pick('rgba(255,255,255,0.07)', 'rgba(14,60,70,0.06)'),
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: 4,

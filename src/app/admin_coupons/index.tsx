@@ -1,7 +1,7 @@
 import { InfoModal } from '@/components/infomodal';
 import { STATUS, shareCoupon } from '@/components/coupons/CouponTicket';
 import { webSidebarStyles } from '@/components/webSidebarStyles';
-import { Colors } from '@/constants/colors';
+import { Colors, pick } from '@/constants/colors';
 import { Font } from '@/constants/fonts';
 import { getApiErrorMessage } from '@/data_api/lib/logger';
 import type { Coupon, CouponStatus } from '@/data_api/models/coupon.types';
@@ -117,13 +117,13 @@ export default function AdminCouponsScreen() {
                   {!!c.odds && <Text style={s.odds}>Cote {c.odds}</Text>}
                   <View style={s.actions}>
                     <TouchableOpacity style={[s.act, s.won, c.status === 'GAGNE' && s.wonOn]} onPress={() => void setStatus(c, 'GAGNE')} disabled={busy === c.id}>
-                      <Text style={[s.actText, { color: c.status === 'GAGNE' ? '#04150D' : '#3DDC97' }]}>Gagné</Text>
+                      <Text style={[s.actText, { color: c.status === 'GAGNE' ? pick('#04150D', '#E9F7F0') : '#3DDC97' }]}>Gagné</Text>
                     </TouchableOpacity>
                     <TouchableOpacity style={[s.act, s.lost, c.status === 'PERDU' && s.lostOn]} onPress={() => void setStatus(c, 'PERDU')} disabled={busy === c.id}>
-                      <Text style={[s.actText, { color: c.status === 'PERDU' ? '#2A0A0A' : '#FF8A8A' }]}>Perdu</Text>
+                      <Text style={[s.actText, { color: c.status === 'PERDU' ? pick('#2A0A0A', '#FDECEC') : '#FF8A8A' }]}>Perdu</Text>
                     </TouchableOpacity>
                     <TouchableOpacity style={s.iconAct} onPress={() => void shareCoupon(c)} accessibilityLabel="Partager sur les réseaux"><Share2 color={Colors.white} size={15} /></TouchableOpacity>
-                    <TouchableOpacity style={s.iconAct} onPress={() => setToDelete(c)} accessibilityLabel="Supprimer"><Trash2 color="#FF8A8A" size={15} /></TouchableOpacity>
+                    <TouchableOpacity style={s.iconAct} onPress={() => setToDelete(c)} accessibilityLabel="Supprimer"><Trash2 color={pick('#FF8A8A', '#D93A3F')} size={15} /></TouchableOpacity>
                   </View>
                 </View>
               </View>

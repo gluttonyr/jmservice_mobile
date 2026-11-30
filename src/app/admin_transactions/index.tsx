@@ -1,7 +1,7 @@
 import { useWideWeb } from '@/hooks/useWideWeb';
 import { webSidebarStyles } from '@/components/webSidebarStyles';
 import { Font } from '@/constants/fonts';
-import { Colors } from '@/constants/colors';
+import { Colors, pick } from '@/constants/colors';
 import { InfoModal } from '@/components/infomodal';
 import type { AdminCaptureStatus, Transaction, TransactionStatus } from '@/data_api/models/transaction.types';
 import { getApiErrorMessage } from '@/data_api/lib/logger';
@@ -471,7 +471,7 @@ export default function AdminTransactionsScreen() {
                   onPress={() => { void validateClaim(transaction); }}
                 >
                   {claimSubmitting
-                    ? <ActivityIndicator color="#D8B4FE" size="small" />
+                    ? <ActivityIndicator color={pick('#D8B4FE', '#7C3AED')} size="small" />
                     : <Text style={styles.resolveClaimText}>Valider la réclamation</Text>}
                 </TouchableOpacity>
               )}
@@ -597,7 +597,7 @@ function Detail({ label, value }: { label: string; value: string }) {
       accessibilityRole="button"
       accessibilityLabel={`Copier ${label}`}
     >
-      {label.includes('téléphone') && <Phone color="#38BDF8" size={15} />}
+      {label.includes('téléphone') && <Phone color={pick('#38BDF8', '#0284C7')} size={15} />}
       <View style={styles.detailCopy}>
         <Text style={styles.detailLabel}>{label}</Text>
         <Text style={styles.detailValue}>{value}</Text>
@@ -613,8 +613,8 @@ const styles = StyleSheet.create({
   backButton: { padding: 4 },
   headerCopy: { flex: 1, gap: 2 },
   headerTitle: { fontFamily: Font.bodyBold, color: Colors.white, fontSize: 17 },
-  claimCount: { fontFamily: Font.bodyBold, color: '#D8B4FE', fontSize: 10 },
-  captureReconciliationCount: { fontFamily: Font.bodyBold, color: '#FBBF24', fontSize: 10 },
+  claimCount: { fontFamily: Font.bodyBold, color: pick('#D8B4FE', '#7C3AED'), fontSize: 10 },
+  captureReconciliationCount: { fontFamily: Font.bodyBold, color: pick('#FBBF24', '#B7791F'), fontSize: 10 },
   headerSubtitle: { fontFamily: Font.body, color: Colors.textSecondary, fontSize: 11 },
   capturePanel: { marginHorizontal: 16, marginTop: 12, padding: 10, borderRadius: 10, backgroundColor: Colors.adminCard, gap: 8 },
   captureBanner: { flexDirection: 'row', alignItems: 'center', gap: 8 },
@@ -624,7 +624,7 @@ const styles = StyleSheet.create({
   captureText: { fontFamily: Font.body, color: Colors.textSecondary, fontSize: 12 },
   captureLastSeen: { fontFamily: Font.body, color: Colors.textSecondary, fontSize: 10 },
   captureAction: { alignSelf: 'flex-start', borderRadius: 8, borderWidth: 1, borderColor: '#F59E0B', paddingVertical: 7, paddingHorizontal: 10 },
-  captureActionText: { fontFamily: Font.bodyBold, color: '#FBBF24', fontSize: 11 },
+  captureActionText: { fontFamily: Font.bodyBold, color: pick('#FBBF24', '#B7791F'), fontSize: 11 },
   filters: { gap: 8, paddingTop: 10 },
   searchInput: { fontFamily: Font.body, marginHorizontal: 16, color: Colors.white, backgroundColor: Colors.adminCard, borderWidth: 1, borderColor: Colors.adminBorder, borderRadius: 10, paddingHorizontal: 12, paddingVertical: 10, fontSize: 13 },
   filterRow: { gap: 7, paddingHorizontal: 16 },
@@ -633,7 +633,7 @@ const styles = StyleSheet.create({
   filterChipText: { fontFamily: Font.bodySemiBold, color: Colors.textSecondary, fontSize: 10 },
   filterChipTextActive: { color: Colors.admin },
   captureReconciliationActions: { gap: 8, padding: 10, backgroundColor: 'rgba(245,158,11,0.08)', borderRadius: 9 },
-  captureReconciliationHint: { fontFamily: Font.body, color: '#FCD34D', fontSize: 11, lineHeight: 16 },
+  captureReconciliationHint: { fontFamily: Font.body, color: pick('#FCD34D', '#B7791F'), fontSize: 11, lineHeight: 16 },
   loader: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   list: { padding: 16, gap: 10, flexGrow: 1 },
   empty: { color: Colors.textSecondary, textAlign: 'center', marginTop: 40 },
@@ -656,7 +656,7 @@ const styles = StyleSheet.create({
   detailValue: { fontFamily: Font.body, color: Colors.white, fontSize: 12, lineHeight: 17 },
   resolveClaimButton: { alignItems: 'center', backgroundColor: 'rgba(192,132,252,0.14)', borderColor: 'rgba(192,132,252,0.45)', borderWidth: 1, borderRadius: 9, padding: 10 },
   rejectTransactionButton: { alignItems: 'center', borderColor: 'rgba(239,68,68,0.45)', borderWidth: 1, borderRadius: 9, padding: 10 },
-  resolveClaimText: { fontFamily: Font.bodyExtraBold, color: '#D8B4FE', fontSize: 12 },
+  resolveClaimText: { fontFamily: Font.bodyExtraBold, color: pick('#D8B4FE', '#7C3AED'), fontSize: 12 },
   claimSummary: { backgroundColor: Colors.adminCard, borderRadius: 10, padding: 11, gap: 6, maxHeight: 260 },
   claimSummaryText: { fontFamily: Font.body, color: Colors.white, fontSize: 12, lineHeight: 17 },
   claimModalActions: { flexDirection: 'row', justifyContent: 'flex-end', gap: 9, alignItems: 'center' },
@@ -664,7 +664,7 @@ const styles = StyleSheet.create({
   approveClaimText: { fontFamily: Font.bodyExtraBold, color: '#000', fontSize: 12 },
   actions: { flexDirection: 'row', gap: 8, marginTop: 8 },
   editStepButton: { justifyContent: 'center', backgroundColor: 'rgba(25,211,197,0.12)', borderColor: 'rgba(25,211,197,0.35)', borderWidth: 1, borderRadius: 8, paddingVertical: 9, paddingHorizontal: 12 },
-  editStepText: { fontFamily: Font.bodyBold, color: '#C4B5FD', fontSize: 12 },
+  editStepText: { fontFamily: Font.bodyBold, color: pick('#C4B5FD', '#7C3AED'), fontSize: 12 },
   validateButton: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 5, backgroundColor: Colors.admin, borderRadius: 8, paddingVertical: 9, paddingHorizontal: 14 },
   validateText: { fontFamily: Font.bodyBold, color: '#000', fontSize: 12 },
   rejectButton: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 5, backgroundColor: '#ef4444', borderRadius: 8, paddingVertical: 9, paddingHorizontal: 14 },

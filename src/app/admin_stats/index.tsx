@@ -1,5 +1,5 @@
 import { webSidebarStyles } from '@/components/webSidebarStyles';
-import { Colors } from '@/constants/colors';
+import { Colors, pick } from '@/constants/colors';
 import { Font } from '@/constants/fonts';
 import { getApiErrorMessage } from '@/data_api/lib/logger';
 import type { StatsSplit, TransactionStats } from '@/data_api/models/stats.types';
@@ -141,8 +141,8 @@ export default function AdminStatsScreen() {
             </View>
 
             <View style={s.others}>
-              <Other value={data.autres.enCours} label="en cours" color={Colors.gold} />
-              <Other value={data.autres.rejetees} label={data.autres.rejetees > 1 ? 'rejetées' : 'rejetée'} color="#FF8FCB" />
+              <Other value={data.autres.enCours} label="en cours" color={Colors.goldText} />
+              <Other value={data.autres.rejetees} label={data.autres.rejetees > 1 ? 'rejetées' : 'rejetée'} color={pick('#FF8FCB', '#B8357C')} />
               <Other value={data.autres.annulees} label={data.autres.annulees > 1 ? 'annulées' : 'annulée'} color={Colors.textSecondary} />
             </View>
 
@@ -179,7 +179,7 @@ function DateButton({ label, day, active, onPress }: { label: string; day: strin
 
 function TotalCard({ kind, total }: { kind: 'depot' | 'retrait'; total: { montant: number; nombre: number } }) {
   const depot = kind === 'depot';
-  const color = depot ? Colors.gold : '#FF9F6B';
+  const color = depot ? Colors.goldText : pick('#FF9F6B', '#C2551F');
   const Icon = depot ? ArrowDownLeft : ArrowUpRight;
   return (
     <View style={[s.totalCard, { borderColor: depot ? 'rgba(255,194,51,0.35)' : 'rgba(255,140,80,0.35)' }]}>
@@ -243,8 +243,8 @@ function Split({ title, rows }: { title: string; rows: StatsSplit[] }) {
             <Text style={s.splitCount}>{r.nombre} {r.nombre > 1 ? 'opérations' : 'opération'}</Text>
           </View>
           <View style={{ alignItems: 'flex-end' }}>
-            <Text style={[s.splitAmount, { color: Colors.gold }]}>↓ {formatFcfa(r.depots)}</Text>
-            <Text style={[s.splitAmount, { color: '#FF9F6B' }]}>↑ {formatFcfa(r.retraits)}</Text>
+            <Text style={[s.splitAmount, { color: Colors.goldText }]}>↓ {formatFcfa(r.depots)}</Text>
+            <Text style={[s.splitAmount, { color: pick('#FF9F6B', '#C2551F') }]}>↑ {formatFcfa(r.retraits)}</Text>
           </View>
         </View>
       ))}
@@ -357,7 +357,7 @@ const s = StyleSheet.create({
   retry: { paddingHorizontal: 18, height: 38, borderRadius: 19, backgroundColor: Colors.admin, justifyContent: 'center' },
   retryText: { color: Colors.adminBg, fontFamily: Font.bodyBold },
 
-  scrim: { flex: 1, backgroundColor: 'rgba(2,8,12,0.7)', alignItems: 'center', justifyContent: 'center', padding: 20 },
+  scrim: { flex: 1, backgroundColor: pick('rgba(2,8,12,0.7)', 'rgba(12,30,36,0.45)'), alignItems: 'center', justifyContent: 'center', padding: 20 },
   calendar: { width: '100%', maxWidth: 360, borderRadius: 24, padding: 18, backgroundColor: Colors.adminSurface, borderWidth: 1, borderColor: Colors.adminBorder },
   calendarTitle: { color: Colors.white, fontFamily: Font.title, fontSize: 18, marginBottom: 10 },
   monthRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 8 },

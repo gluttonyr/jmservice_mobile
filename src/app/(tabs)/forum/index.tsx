@@ -6,7 +6,7 @@ import { ImagePreviewModal } from '@/components/ImagePreviewModel';
 import { ConnectionErrorState } from '@/components/ui/ConnectionErrorState';
 import { ChatBackground } from '@/components/ChatBackground';
 import { ChatHeader } from '@/components/orbit';
-import { Colors, Gradients, pick } from '@/constants/colors';
+import { Colors, Gradients, pick, isLight } from '@/constants/colors';
 import { Font } from '@/constants/fonts';
 import { LinearGradient } from 'expo-linear-gradient';
 import type { Discussion } from '@/data_api/models/discussion.types';
@@ -139,7 +139,7 @@ useEffect(() => {
       behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
     >
       <ChatBackground variant="forum" />
-      <StatusBar barStyle="light-content" />
+      <StatusBar barStyle={isLight ? 'dark-content' : 'light-content'} />
 
       {/* ── Header ── */}
       <ChatHeader

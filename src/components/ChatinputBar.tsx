@@ -57,7 +57,7 @@ export function ChatInputBar({
   accent = 'client',
 }: Props) {
   const admin = accent === 'admin';
-  const btnIcon = admin ? Colors.adminBg : Colors.pureWhite;
+  const btnIcon = admin ? pick(Colors.adminBg, Colors.pureWhite) : Colors.pureWhite;
   const [showStickers, setShowStickers] = useState(false);
   const [showAttachMenu, setShowAttachMenu] = useState(false);
   const [showEmojiPicker, setShowEmojiPicker] = useState(false);
@@ -348,8 +348,8 @@ const st = StyleSheet.create({
     backgroundColor: Colors.blue, alignItems: 'center', justifyContent: 'center',
   },
   roundBtnAdmin: { backgroundColor: Colors.admin },
-  inputContainerAdmin: { backgroundColor: 'rgba(6,18,24,0.97)', borderTopColor: Colors.adminBorder },
-  fieldAdmin: { backgroundColor: '#10262D', borderColor: 'rgba(120,210,215,0.2)' },
+  inputContainerAdmin: { backgroundColor: pick('rgba(6,18,24,0.97)', 'rgba(255,255,255,0.97)'), borderTopColor: Colors.adminBorder },
+  fieldAdmin: { backgroundColor: pick('#10262D', '#F2F7F8'), borderColor: pick('rgba(120,210,215,0.2)', 'rgba(14,110,115,0.18)') },
   roundBtnRecording: { backgroundColor: '#E5484D' },
   roundBtnOff: { opacity: 0.55 },
 });

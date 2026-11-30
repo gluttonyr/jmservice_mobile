@@ -2,15 +2,14 @@ import { Platform } from 'react-native';
 
 // JM Services « Orbite » palette, in a light theme (default) and a dark theme.
 // The theme is chosen once, when the app starts (styles are built from these values at load time):
-// changing it in the profile saves the choice and restarts the app (setThemePreference).
-// The admin space is always dark (its turquoise screens are drawn for it).
+// the moon / sun button of the home (client and admin) saves the choice and restarts the app (setThemePreference).
+// The admin space follows the same choice, with its turquoise accent (light by default too).
 // The historic names (primaryGreen, darkBg…) are kept so every screen switches at once:
 // they now mean "action colour", "page background"… whatever their name says.
 
 export type ThemeName = 'light' | 'dark';
 
 const THEME_KEY = 'jm_theme';
-const USER_KEY = 'auth_user';
 
 function readStored(key: string): string | null {
   try {
@@ -32,22 +31,13 @@ function writeStored(key: string, value: string) {
   }
 }
 
-/** Theme the client chose in the profile (light when never chosen). */
+/** Theme chosen on this device (light when never chosen). */
 export function getThemePreference(): ThemeName {
   return readStored(THEME_KEY) === 'dark' ? 'dark' : 'light';
 }
 
-function storedRoleIsAdmin() {
-  try {
-    const raw = readStored(USER_KEY);
-    return !!raw && (JSON.parse(raw) as { role?: string })?.role === 'ADMIN';
-  } catch {
-    return false;
-  }
-}
-
 /** Theme of this run of the app. */
-export const theme: ThemeName = storedRoleIsAdmin() ? 'dark' : getThemePreference();
+export const theme: ThemeName = getThemePreference();
 export const isLight = theme === 'light';
 
 /** Value for the dark theme, value for the light theme. */
@@ -88,12 +78,11 @@ export function setThemePreference(next: ThemeName) {
 }
 
 /**
- * Called when the signed-in account changes (sign-in, sign-out): an admin always gets the dark theme,
- * a client the one they chose. Restarts the website when the theme of this run is not the right one.
+ * Called when the signed-in account changes (sign-in, sign-out). Admins and clients now share the
+ * device's theme, so this only restarts the website if that choice changed in another tab.
  */
-export function syncThemeWithAccount(role: string | null | undefined) {
-  const wanted: ThemeName = role === 'ADMIN' ? 'dark' : getThemePreference();
-  if (wanted !== theme && Platform.OS === 'web') setTimeout(restartApp, 0);
+export function syncThemeWithAccount(_role?: string | null) {
+  if (getThemePreference() !== theme && Platform.OS === 'web') setTimeout(restartApp, 0);
 }
 
 const dark = {
@@ -180,12 +169,13 @@ const light: typeof dark = {
   veil: 'rgba(30,60,140,0.06)',
   fieldBorder: 'rgba(40,70,150,0.16)',
   scrim: 'rgba(12,22,52,0.45)',
-  admin: '#19D3C5',
-  adminEnd: '#0FA89C',
-  adminBg: '#06141A',
-  adminSurface: '#0A1B21',
-  adminCard: '#0E2229',
-  adminBorder: 'rgba(120,210,215,0.14)',
+  // Admin, light: pale teal page, white cards, a deeper turquoise readable on white.
+  admin: '#0E9F94',
+  adminEnd: '#0B7F76',
+  adminBg: '#EEF5F6',
+  adminSurface: '#FFFFFF',
+  adminCard: '#FFFFFF',
+  adminBorder: 'rgba(14,110,115,0.15)',
   pureWhite: '#FFFFFF',
 };
 
@@ -203,7 +193,7 @@ export const Gradients = {
   // Page background: lighter blue glow at the top fading into the night (light: pale blue into white-blue).
   page: isLight ? (['#DDE7FB', '#EAF0FB', '#F2F5FC'] as const) : (['#14307A', '#0A1438', '#060B1E'] as const),
   plaque: ['#2457C8', '#152E7A'] as const,
-  admin: ['#0F3B40', '#06141A'] as const,
+  admin: isLight ? (['#D3F0EE', '#EEF5F6'] as const) : (['#0F3B40', '#06141A'] as const),
 };
 
 // Transaction status pills (background, text), from the design system board.
