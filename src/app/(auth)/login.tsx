@@ -106,7 +106,8 @@ export default function LoginScreen() {
   return (
     <KeyboardAvoidingView
       style={styles.container}
-      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+      // Padding on both platforms: on Android « height » resized the form while the keyboard opened.
+      behavior="padding"
     >
       <OrbitBackground orbits={false}>
       <ScrollView contentContainerStyle={[styles.scroll, { paddingTop: insets.top + 16 }]} showsVerticalScrollIndicator={false}>

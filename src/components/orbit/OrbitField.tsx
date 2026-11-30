@@ -12,6 +12,12 @@ type Props = TextInputProps & {
   children?: ReactNode;
 };
 
+// Android app: no autofill suggestion on these fields (Google / Samsung autofill could take the focus away
+// from the field as soon as it opened, closing the keyboard before anything could be typed).
+export const ANDROID_NO_AUTOFILL = Platform.OS === 'android'
+  ? ({ autoComplete: 'off', importantForAutofill: 'no' } as const)
+  : {};
+
 /** Labelled input of the « Orbite » forms: night field, blue border while focused. */
 export function OrbitField({ label, icon, right, children, style, onFocus, onBlur, ...inputProps }: Props) {
   const [focused, setFocused] = useState(false);
@@ -24,6 +30,7 @@ export function OrbitField({ label, icon, right, children, style, onFocus, onBlu
           <TextInput
             placeholderTextColor={Colors.textSecondary}
             {...inputProps}
+            {...ANDROID_NO_AUTOFILL}
             style={[styles.input, style]}
             onFocus={(e) => { setFocused(true); onFocus?.(e); }}
             onBlur={(e) => { setFocused(false); onBlur?.(e); }}
@@ -64,13 +71,9 @@ const styles = StyleSheet.create({
     borderColor: pick('rgba(120,150,230,0.18)', 'rgba(40,70,150,0.16)'),
     paddingHorizontal: 16,
   },
-  boxFocused: {
-    borderColor: Colors.blue,
-    shadowColor: Colors.blue,
-    shadowOpacity: 0.35,
-    shadowRadius: 10,
-    shadowOffset: { width: 0, height: 0 },
-  },
+  // Only the border colour changes on focus: a shadow appearing could rebuild the field on Android
+  // and take the focus away from it.
+  boxFocused: { borderColor: Colors.blue },
   icon: { marginRight: 12 },
   input: orbitFieldStyles.input,
   right: { marginLeft: 8 },

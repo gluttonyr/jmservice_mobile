@@ -4,7 +4,7 @@ import { ChevronDown } from 'lucide-react-native';
 import CountryPicker, { Country, CountryCode, DARK_THEME } from '@/components/CountryPicker';
 import { Colors, pick } from '@/constants/colors';
 import { Font } from '@/constants/fonts';
-import { OrbitField, orbitFieldStyles } from './OrbitField';
+import { OrbitField, orbitFieldStyles, ANDROID_NO_AUTOFILL } from './OrbitField';
 
 export type PhoneValue = { countryCode: CountryCode; callingCode: string; number: string };
 
@@ -67,6 +67,7 @@ export function PhoneField({ label, value, onChange, onSubmitEditing }: Props) {
         onChangeText={(number) => onChange({ ...value, number })}
         keyboardType="phone-pad"
         autoComplete="tel"
+        {...ANDROID_NO_AUTOFILL}
         onSubmitEditing={onSubmitEditing}
       />
     </OrbitField>
