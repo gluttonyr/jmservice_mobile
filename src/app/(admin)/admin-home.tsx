@@ -4,7 +4,7 @@ import { Colors } from '@/constants/colors';
 import { Font } from '@/constants/fonts';
 import { Banniere } from '@/data_api/models/banniere.types';
 import { Discussion, DiscussionStatus } from '@/data_api/models/discussion.types';
-import { AdminDashboardStats } from '@/data_api/models/stats.types';
+import { AdminDashboardStats, TransactionStats } from '@/data_api/models/stats.types';
 import type { AdminCaptureStatus } from '@/data_api/models/transaction.types';
 import { banniereService } from '@/data_api/services/banniereService';
 import { discussionService } from '@/data_api/services/discussionService';
@@ -16,6 +16,9 @@ import { goToTab } from '@/utils/tabNavigation';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router, useFocusEffect } from 'expo-router';
 import {
+  ArrowDownLeft,
+  ArrowUpRight,
+  BarChart3,
   Bell,
   ChevronRight,
   Crown,
@@ -231,6 +234,15 @@ export default function AdminDashboard() {
     statsService.getAdminDashboardStats().then(setStats).catch(() => { });
   }, []);
 
+  // Today's validated deposits and withdrawals, reloaded each time the dashboard is shown.
+  const [todayMoney, setTodayMoney] = useState<TransactionStats | null>(null);
+  useFocusEffect(
+    useCallback(() => {
+      const today = new Date().toISOString().slice(0, 10); // Lomé day (GMT)
+      statsService.getTransactionStats(today, today).then(setTodayMoney).catch(() => { });
+    }, []),
+  );
+
   // Rechargé à chaque retour sur cet écran : après avoir ouvert une discussion,
   // ses messages sont marqués lus (voir MessageGateway.handleJoin), donc la
   // liste "non lues" doit refléter ça au retour.
@@ -331,6 +343,32 @@ export default function AdminDashboard() {
               <Text style={styles.counterLabel}>{counts.captureReconciliation > 1 ? 'dépôts à rapprocher' : 'dépôt à rapprocher'}</Text>
             </TouchableOpacity>
           </View>
+        </View>
+
+        {/* ── Argent du jour → écran Statistiques ── */}
+        <View style={styles.section}>
+          <TouchableOpacity style={styles.moneyCard} onPress={() => router.push('/admin_stats' as any)} activeOpacity={0.85} accessibilityRole="button">
+            <View style={styles.moneyHeader}>
+              <View style={styles.pushIcon}><BarChart3 color={Colors.admin} size={20} /></View>
+              <View style={{ flex: 1 }}>
+                <Text style={styles.pushTitle}>Aujourd'hui</Text>
+                <Text style={styles.pushSubtitle}>Dépôts et retraits validés</Text>
+              </View>
+              <Text style={styles.moneyLink}>Statistiques ›</Text>
+            </View>
+            <View style={styles.moneyRow}>
+              <View style={styles.moneyBox}>
+                <View style={styles.moneyLabelRow}><ArrowDownLeft color={Colors.gold} size={14} /><Text style={styles.moneyLabel}>Dépôts</Text></View>
+                <Text style={[styles.moneyValue, { color: Colors.gold }]} numberOfLines={1}>{formatFcfa(todayMoney?.depots.montant ?? 0)}</Text>
+                <Text style={styles.moneyCount}>{todayMoney?.depots.nombre ?? 0} validé{(todayMoney?.depots.nombre ?? 0) > 1 ? 's' : ''}</Text>
+              </View>
+              <View style={styles.moneyBox}>
+                <View style={styles.moneyLabelRow}><ArrowUpRight color="#FF9F6B" size={14} /><Text style={styles.moneyLabel}>Retraits</Text></View>
+                <Text style={[styles.moneyValue, { color: '#FF9F6B' }]} numberOfLines={1}>{formatFcfa(todayMoney?.retraits.montant ?? 0)}</Text>
+                <Text style={styles.moneyCount}>{todayMoney?.retraits.nombre ?? 0} validé{(todayMoney?.retraits.nombre ?? 0) > 1 ? 's' : ''}</Text>
+              </View>
+            </View>
+          </TouchableOpacity>
         </View>
 
         {/* ── Utilisateurs ── */}
@@ -489,6 +527,8 @@ export default function AdminDashboard() {
 
 // ─── Styles ────────────────────────────────────────────────────────────────────
 
+const formatFcfa = (n: number) => `${Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ')} F`;
+
 const card = {
   backgroundColor: 'rgba(14,34,41,0.92)',
   borderRadius: 28,
@@ -604,6 +644,15 @@ const styles = StyleSheet.create({
   slideAddLabel: { color: Colors.admin, fontFamily: Font.bodyBold, fontSize: 12 },
 
   // Push notifications
+  moneyCard: { ...card, padding: 16, borderRadius: 24, gap: 14 },
+  moneyHeader: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  moneyLink: { color: Colors.admin, fontFamily: Font.bodyBold, fontSize: 12 },
+  moneyRow: { flexDirection: 'row', gap: 10 },
+  moneyBox: { flex: 1, padding: 12, borderRadius: 18, backgroundColor: 'rgba(6,20,26,0.7)', borderWidth: 1, borderColor: Colors.adminBorder, gap: 2 },
+  moneyLabelRow: { flexDirection: 'row', alignItems: 'center', gap: 5 },
+  moneyLabel: { color: Colors.textSecondary, fontFamily: Font.bodySemiBold, fontSize: 12 },
+  moneyValue: { fontFamily: Font.title, fontSize: 21 },
+  moneyCount: { color: Colors.textSecondary, fontFamily: Font.body, fontSize: 11 },
   pushCard: { ...card, flexDirection: 'row', alignItems: 'center', gap: 12, padding: 16, borderRadius: 24 },
   pushIcon: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center', borderRadius: 14, backgroundColor: 'rgba(25,211,197,0.12)' },
   pushCopy: { flex: 1, gap: 2 },
