@@ -10,7 +10,8 @@ type PlayerValidationState = {
   error: string | null;
 };
 
-export function useServculPlayerValidation(accountId: string): PlayerValidationState {
+/** `lookup` false (1WIN: no player lookup API): only checks the ID is made of digits. */
+export function useServculPlayerValidation(accountId: string, lookup = true): PlayerValidationState {
   const [state, setState] = useState<PlayerValidationState>({
     player: null,
     checking: false,
@@ -30,6 +31,7 @@ export function useServculPlayerValidation(accountId: string): PlayerValidationS
       setState({ player: null, checking: false, error: 'L’ID doit contenir uniquement des chiffres.' });
       return () => controller.abort();
     }
+    if (!lookup) return () => controller.abort();
 
     timeout = setTimeout(() => {
       setState({ player: null, checking: true, error: null });
@@ -75,7 +77,7 @@ export function useServculPlayerValidation(accountId: string): PlayerValidationS
       if (timeout) clearTimeout(timeout);
       controller.abort();
     };
-  }, [accountId]);
+  }, [accountId, lookup]);
 
   return state;
 }

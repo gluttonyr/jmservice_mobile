@@ -52,7 +52,7 @@ const STATUS_CONFIG: Record<TransactionStatus, StatusConfig> = {
   },
   EN_ATTENTE_ADMIN: {
     label: 'Paiement vérifié, en attente de validation',
-    description: 'Votre paiement est confirmé. Nous finalisons le crédit de votre compte 1XBET.',
+    description: 'Votre paiement est confirmé. Nous finalisons le crédit de votre compte.',
     color: '#A78BFA',
     step: 2,
   },
@@ -216,7 +216,7 @@ export default function UserTransactionsScreen() {
             const config = item.type === 'RETRAIT' && item.statut === 'VALIDEE'
               ? {
                 ...STATUS_CONFIG[item.statut],
-                description: `Votre compte 1XBET a été débité${item.montant > 0 ? ` de ${item.montant.toLocaleString('fr-FR')} FCFA` : ''}. Votre retrait a été envoyé au numéro indiqué.`,
+                description: `Votre compte ${item.bookmaker ?? '1XBET'} a été débité${item.montant > 0 ? ` de ${item.montant.toLocaleString('fr-FR')} FCFA` : ''}. Votre retrait a été envoyé au numéro indiqué.`,
               }
               : item.type === 'DEPOT' && item.statut === 'EN_ATTENTE_PREUVE' && !!item.creditError
                 ? {
@@ -228,7 +228,7 @@ export default function UserTransactionsScreen() {
               ? {
                 ...STATUS_CONFIG[item.statut],
                 label: 'Retrait en vérification',
-                description: 'Nous vérifions votre code de retrait et votre compte 1XBET.',
+                description: `Nous vérifions votre code de retrait et votre compte ${item.bookmaker ?? '1XBET'}.`,
               }
               : item.type === 'RETRAIT' && item.statut === 'REJETEE'
                 ? {
@@ -245,7 +245,7 @@ export default function UserTransactionsScreen() {
               ? {
                 ...STATUS_CONFIG[item.statut],
                 label: 'Compte débité · retrait à envoyer',
-                  description: `Demande de retrait validée. Votre compte 1XBET a été débité${item.montant > 0 ? ` de ${item.montant.toLocaleString('fr-FR')} FCFA` : ''}. Patientez pendant la préparation de l’envoi au numéro indiqué.`,
+                  description: `Demande de retrait validée. Votre compte ${item.bookmaker ?? '1XBET'} a été débité${item.montant > 0 ? ` de ${item.montant.toLocaleString('fr-FR')} FCFA` : ''}. Patientez pendant la préparation de l’envoi au numéro indiqué.`,
               }
                 : STATUS_CONFIG[item.statut];
 

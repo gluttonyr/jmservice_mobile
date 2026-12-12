@@ -290,6 +290,15 @@ export default function DepositWithdrawalScreen() {
   }, [bookmakers, lastUsedInputs?.bookmakerCode]);
 
   const currentBookmaker = bookmakers.find((b) => b.code === bookmakerCode && b.disponible);
+  /** Name shown in the texts (1XBET, 1WIN…). */
+  const bkName = currentBookmaker?.nom ?? bookmakerCode ?? '1XBET';
+  // Only the 1XBET cash desk can look a player up: other bookmakers (1WIN) take the ID as typed.
+  const checksPlayer = (currentBookmaker?.code ?? bookmakerCode) === DEFAULT_BOOKMAKER.code;
+  const isOneWin = (currentBookmaker?.code ?? bookmakerCode) === '1WIN';
+  // The last ID used is suggested only for the bookmaker it belongs to.
+  const lastAccountId = (lastUsedInputs?.bookmakerCode ?? DEFAULT_BOOKMAKER.code) === (currentBookmaker?.code ?? bookmakerCode)
+    ? lastUsedInputs?.accountId
+    : undefined;
 
   const adminPresent = useDiscussionPresence(id);
   // ── Opérateurs depuis l'API ──────────────────────────────────────────────
@@ -341,7 +350,10 @@ export default function DepositWithdrawalScreen() {
 
   // ── Dépôt — ID de compte ─────────────────────────────────────────────────
   const [accountId, setAccountId] = useState('');
-  const depositPlayerValidation = useServculPlayerValidation(accountId);
+  const depositPlayerValidation = useServculPlayerValidation(accountId, checksPlayer);
+  const depositAccountOk = checksPlayer
+    ? depositPlayerValidation.player?.userId === Number(accountId.trim())
+    : /^\d+$/.test(accountId.trim());
 
   // ── Retrait — téléphone avec sélecteur de pays ───────────────────────────
   const [wCountryCode, setWCountryCode] = useState<CountryCode>('TG');
@@ -351,7 +363,10 @@ export default function DepositWithdrawalScreen() {
   const withdrawalPhone = `+${wCallingCode}${wPhoneNumber.replace(/\D/g, '')}`;
   const withdrawalPhoneValid = isPhoneValidForCountry(wPhoneNumber, wCountryCode);
   const [withdrawalAccountId, setWithdrawalAccountId] = useState('');
-  const withdrawalPlayerValidation = useServculPlayerValidation(withdrawalAccountId);
+  const withdrawalPlayerValidation = useServculPlayerValidation(withdrawalAccountId, checksPlayer);
+  const withdrawalAccountOk = checksPlayer
+    ? withdrawalPlayerValidation.player?.userId === Number(withdrawalAccountId.trim())
+    : /^\d+$/.test(withdrawalAccountId.trim());
 
   // Restore only the phone saved for the currently selected operator.
   useEffect(() => {
@@ -527,8 +542,8 @@ export default function DepositWithdrawalScreen() {
     if (!depositPhoneValid) {
       throw new Error('Vérifiez le format du numéro pour le pays sélectionné.');
     }
-    if (depositPlayerValidation.player?.userId !== Number(accountId.trim())) {
-      throw new Error('Vérifiez votre compte 1XBET avant de continuer.');
+    if (!depositAccountOk) {
+      throw new Error(`Vérifiez votre ID ${bkName} avant de continuer.`);
     }
     if (transaction) return transaction;
     if (!currentOperator) throw new Error('Opérateur introuvable');
@@ -555,15 +570,15 @@ export default function DepositWithdrawalScreen() {
     } finally {
       setCreatingTransaction(false);
     }
-  }, [accountId, amount, callingCode, countryCode, currentBookmaker, currentOperator, depositPhoneValid, depositPlayerValidation.player, phone, rememberTransactionInputs, transaction]);
+  }, [accountId, amount, callingCode, countryCode, currentBookmaker, currentOperator, depositPhoneValid, depositAccountOk, bkName, phone, rememberTransactionInputs, transaction]);
 
   const prepareDeposit = async () => {
     if (!depositCaptureAvailable) {
       Alert.alert('Dépôts temporairement indisponibles', 'Le service de vérification des paiements est temporairement indisponible. Réessayez un peu plus tard.');
       return;
     }
-    if (depositPlayerValidation.player?.userId !== Number(accountId.trim())) {
-      Alert.alert('ID 1XBET non vérifié', 'Vérifiez votre compte 1XBET avant de continuer.');
+    if (!depositAccountOk) {
+      Alert.alert(`ID ${bkName} non vérifié`, `Vérifiez votre ID ${bkName} avant de continuer.`);
       return;
     }
     setDepositStep(2);
@@ -778,8 +793,8 @@ export default function DepositWithdrawalScreen() {
       });
       return;
     }
-    if (withdrawalPlayerValidation.player?.userId !== Number(withdrawalAccountId.trim())) {
-      Alert.alert('ID 1XBET non vérifié', 'Vérifiez votre compte 1XBET avant de continuer.');
+    if (!withdrawalAccountOk) {
+      Alert.alert(`ID ${bkName} non vérifié`, `Vérifiez votre ID ${bkName} avant de continuer.`);
       return;
     }
     if (!currentBookmaker) {
@@ -808,7 +823,7 @@ export default function DepositWithdrawalScreen() {
       try {
         await sendText(
         `📤 *Demande de retrait*\n` +
-        `Code 1xBet : ${withdrawalCode}\n` +
+        `Code ${bkName} : ${withdrawalCode}\n` +
         `Numéro: ${withdrawalPhone}`,
           DiscussionStatus.RETRAIT
         );
@@ -818,8 +833,8 @@ export default function DepositWithdrawalScreen() {
       setWithdrawalNotice(created.statut === 'EN_ATTENTE_ADMIN'
         ? {
           type: 'success',
-          title: 'Débit 1XBET confirmé',
-          message: `Votre compte 1XBET a été débité${created.montant > 0 ? ` de ${created.montant.toLocaleString('fr-FR')} FCFA` : ''}. Patientez pendant la préparation de l’envoi au numéro indiqué.`,
+          title: `Débit ${bkName} confirmé`,
+          message: `Votre compte ${bkName} a été débité${created.montant > 0 ? ` de ${created.montant.toLocaleString('fr-FR')} FCFA` : ''}. Patientez pendant la préparation de l’envoi au numéro indiqué.`,
         }
         : {
           type: 'error',
@@ -914,7 +929,7 @@ export default function DepositWithdrawalScreen() {
               setWithdrawalNotice({
                 type: 'success',
                 title: 'Dépôt crédité',
-                message: `Votre dépôt de ${updated.montant} FCFA a été crédité sur votre compte 1XBET.\nNuméro : ${updated.numeroTelephone || '—'}${updated.referencePaiement ? `\nRéférence : ${updated.referencePaiement}` : ''}`,
+                message: `Votre dépôt de ${updated.montant} FCFA a été crédité sur votre compte ${updated.bookmaker ?? '1XBET'}.\nNuméro : ${updated.numeroTelephone || '—'}${updated.referencePaiement ? `\nRéférence : ${updated.referencePaiement}` : ''}`,
               });
             }
           } else if (updated.creditError) {
@@ -967,7 +982,7 @@ export default function DepositWithdrawalScreen() {
             setWithdrawalNotice({
               type: 'success',
               title: 'Dépôt crédité',
-              message: `Votre dépôt de ${updated.montant} FCFA a été crédité sur votre compte 1XBET.\nNuméro : ${updated.numeroTelephone || '—'}${updated.referencePaiement ? `\nRéférence : ${updated.referencePaiement}` : ''}`,
+              message: `Votre dépôt de ${updated.montant} FCFA a été crédité sur votre compte ${updated.bookmaker ?? '1XBET'}.\nNuméro : ${updated.numeroTelephone || '—'}${updated.referencePaiement ? `\nRéférence : ${updated.referencePaiement}` : ''}`,
             });
           }
         } else if (updated.creditError) {
@@ -1307,20 +1322,22 @@ export default function DepositWithdrawalScreen() {
               <>
                 <Text style={st.pageTitle}>Identifiant de compte</Text>
                 <Text style={st.pageSubtitle}>
-                  Saisissez ou collez votre ID de compte 1XBET. Le nom du joueur doit être vérifié avant de continuer.
+                  {checksPlayer
+                    ? `Saisissez ou collez votre ID de compte ${bkName}. Le nom du joueur doit être vérifié avant de continuer.`
+                    : `Saisissez ou collez votre ID de compte ${bkName}.`}
                 </Text>
-                {!!lastUsedInputs?.accountId && lastUsedInputs.accountId !== accountId.trim() && (
+                {!!lastAccountId && lastAccountId !== accountId.trim() && (
                   <TouchableOpacity
                     style={st.lastUsedAccountCard}
-                    onPress={() => setAccountId(lastUsedInputs.accountId ?? '')}
+                    onPress={() => setAccountId(lastAccountId)}
                     activeOpacity={0.82}
                     accessibilityRole="button"
-                    accessibilityLabel={`Utiliser l’identifiant 1XBET ${lastUsedInputs.accountId} déjà utilisé`}
+                    accessibilityLabel={`Utiliser l’identifiant ${bkName} ${lastAccountId} déjà utilisé`}
                   >
                     <View style={st.lastUsedAccountIcon}><Check color={Colors.goldText} size={18} strokeWidth={2.6} /></View>
                     <View style={st.lastUsedAccountCopy}>
                       <Text style={st.lastUsedAccountLabel}>Identifiant utilisé récemment</Text>
-                      <Text style={st.lastUsedAccountValue}>{lastUsedInputs.accountId}</Text>
+                      <Text style={st.lastUsedAccountValue}>{lastAccountId}</Text>
                     </View>
                     <Text style={st.lastUsedAccountAction}>Utiliser →</Text>
                   </TouchableOpacity>
@@ -1353,7 +1370,7 @@ export default function DepositWithdrawalScreen() {
                     <Text style={st.playerFoundText}>
                       {depositPlayerValidation.player.name
                         ? `Utilisateur trouvé : ${depositPlayerValidation.player.name}`
-                        : 'Compte 1XBET trouvé'}
+                        : `Compte ${bkName} trouvé`}
                     </Text>
                   </View>
                 )}
@@ -1367,7 +1384,7 @@ export default function DepositWithdrawalScreen() {
                     !accountId.trim()
                     || creatingTransaction
                     || depositPlayerValidation.checking
-                    || depositPlayerValidation.player?.userId !== Number(accountId.trim())
+                    || !depositAccountOk
                   }
                   style={st.pageBtn}
                 />
@@ -1544,21 +1561,21 @@ export default function DepositWithdrawalScreen() {
 
           {withdrawalStep === 2 && (
             <>
-              <Text style={st.pageTitle}>Vérifier votre compte 1XBET</Text>
+              <Text style={st.pageTitle}>{checksPlayer ? `Vérifier votre compte ${bkName}` : `Votre compte ${bkName}`}</Text>
               <Text style={st.pageSubtitle}>Saisissez votre ID avant de continuer.</Text>
-              <Text style={st.inputLabel}>ID de compte 1XBET</Text>
-              {!!lastUsedInputs?.accountId && lastUsedInputs.accountId !== withdrawalAccountId.trim() && (
+              <Text style={st.inputLabel}>ID de compte {bkName}</Text>
+              {!!lastAccountId && lastAccountId !== withdrawalAccountId.trim() && (
                 <TouchableOpacity
                   style={st.lastUsedAccountCard}
-                  onPress={() => setWithdrawalAccountId(lastUsedInputs.accountId ?? '')}
+                  onPress={() => setWithdrawalAccountId(lastAccountId)}
                   activeOpacity={0.82}
                   accessibilityRole="button"
-                  accessibilityLabel={`Utiliser l’identifiant 1XBET ${lastUsedInputs.accountId} déjà utilisé`}
+                  accessibilityLabel={`Utiliser l’identifiant ${bkName} ${lastAccountId} déjà utilisé`}
                 >
                   <View style={st.lastUsedAccountIcon}><Check color={Colors.goldText} size={18} strokeWidth={2.6} /></View>
                   <View style={st.lastUsedAccountCopy}>
                     <Text style={st.lastUsedAccountLabel}>Identifiant utilisé récemment</Text>
-                    <Text style={st.lastUsedAccountValue}>{lastUsedInputs.accountId}</Text>
+                    <Text style={st.lastUsedAccountValue}>{lastAccountId}</Text>
                   </View>
                   <Text style={st.lastUsedAccountAction}>Utiliser →</Text>
                 </TouchableOpacity>
@@ -1589,7 +1606,7 @@ export default function DepositWithdrawalScreen() {
                   <Text style={st.playerFoundText}>
                     {withdrawalPlayerValidation.player.name
                       ? `Utilisateur trouvé : ${withdrawalPlayerValidation.player.name}`
-                      : 'Compte 1XBET trouvé'}
+                      : `Compte ${bkName} trouvé`}
                   </Text>
                 </View>
               )}
@@ -1598,7 +1615,7 @@ export default function DepositWithdrawalScreen() {
               )}
               <Text style={st.sectionTitle}>Comment effectuer un retrait ?</Text>
               {[
-                { title: 'Connectez-vous à 1xBet', text: 'Ouvrez l’application 1xBet et accédez à votre compte.' },
+                { title: `Connectez-vous à ${bkName}`, text: `Ouvrez l’application ${bkName} et accédez à votre compte.` },
                 { title: 'Générez votre code de retrait', text: <WithdrawalPointText prefix="Demandez un retrait en indiquant" /> },
                 { title: 'Revenez ici', text: 'Touchez « Suivant », collez votre code de retrait et indiquez votre numéro Mobile Money.' },
               ].map((item, index) => (
@@ -1610,7 +1627,7 @@ export default function DepositWithdrawalScreen() {
                   </View>
                 </View>
               ))}
-              {Platform.OS !== 'ios' && (
+              {Platform.OS !== 'ios' && !isOneWin && (
               <TouchableOpacity
                 style={st.xbetBtn}
                 onPress={open1xBet}
@@ -1625,8 +1642,7 @@ export default function DepositWithdrawalScreen() {
                 onPress={() => setWithdrawalStep(3)}
                 disabled={
                   withdrawalSubmitting
-                  || !withdrawalPlayerValidation.player
-                  || withdrawalPlayerValidation.player.userId !== Number(withdrawalAccountId.trim())
+                  || !withdrawalAccountOk
                   || withdrawalPlayerValidation.checking
                 }
                 style={st.pageBtn}
@@ -1638,25 +1654,26 @@ export default function DepositWithdrawalScreen() {
             <>
               <Text style={st.pageTitle}>Saisir votre code</Text>
               <Text style={st.pageSubtitle}>
-                Collez le code généré sur 1xBet et entrez votre numéro Mobile
+                Collez le code généré sur {bkName} et entrez votre numéro Mobile
                 Money
               </Text>
 
-              <Text style={st.inputLabel}>Code de retrait 1xBet</Text>
+              <Text style={st.inputLabel}>Code de retrait {bkName}</Text>
               <View style={st.inputWrapWithIcon}>
                 <TextInput
                   style={[st.pageInput, st.webNoOutline, { flex: 1 }]}
-                  placeholder="Ex: WD-XXXXXXXX"
+                  placeholder={isOneWin ? 'Ex: 123456' : 'Ex: WD-XXXXXXXX'}
                   placeholderTextColor={Colors.textSecondary}
                   value={withdrawalCode}
-                  onChangeText={setWithdrawalCode}
+                  onChangeText={isOneWin ? (t) => setWithdrawalCode(t.replace(/\D/g, '')) : setWithdrawalCode}
+                  keyboardType={isOneWin ? 'number-pad' : 'default'}
                   autoCapitalize="none"
                 />
                 <TouchableOpacity
                   style={st.pasteBtn}
                   onPress={async () => {
                     const t = await Clipboard.getString();
-                    setWithdrawalCode(t);
+                    setWithdrawalCode(isOneWin ? t.replace(/\D/g, '') : t);
                   }}
                 >
                   <ClipboardPaste color={Colors.blueLight} size={20} />

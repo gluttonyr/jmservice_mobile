@@ -52,7 +52,7 @@ function parseStructuredLines(content: string): StructuredLine[] | null {
   if (lines.length < 2) return null;
 
   const hasStructuredHeader = lines[0].includes('📥') || lines[0].includes('📤');
-  const copyableField = /^(?:transaction|type|opérateur|montant|numéro(?: de téléphone)?|téléphone|compte 1xbet|code(?: de retrait| 1xbet)?|référence(?: confirmée| déclarée par le client)?|reference|date de demande|date de traitement)\s*:/i;
+  const copyableField = /^(?:transaction|type|opérateur|montant|numéro(?: de téléphone)?|téléphone|compte (?:1xbet|1win)|code(?: de retrait| 1xbet| 1win)?|référence(?: confirmée| déclarée par le client)?|reference|date de demande|date de traitement)\s*:/i;
   const hasTransactionFields = lines.some((line) => copyableField.test(line.trim()));
   if (!hasStructuredHeader && !hasTransactionFields) return null;
 
