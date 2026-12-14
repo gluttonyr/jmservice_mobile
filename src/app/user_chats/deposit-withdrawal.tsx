@@ -283,8 +283,17 @@ export default function DepositWithdrawalScreen() {
     loadBookmakers();
   }, [loadBookmakers]);
 
-  // Preselect the last bookmaker used, if it can still be chosen.
+  // Set once the client taps a bookmaker: from then on, nothing may replace that choice.
+  const bookmakerPicked = useRef(false);
+  const pickBookmaker = useCallback((code: string) => {
+    bookmakerPicked.current = true;
+    setBookmakerCode(code);
+  }, []);
+
+  // Preselect the last bookmaker used, if it can still be chosen. This effect runs again when the
+  // list or the saved inputs reload (session reread, slow storage): it must never undo a tap.
   useEffect(() => {
+    if (bookmakerPicked.current) return;
     const saved = lastUsedInputs?.bookmakerCode;
     if (saved && bookmakers.some((b) => b.code === saved && b.disponible)) setBookmakerCode(saved);
   }, [bookmakers, lastUsedInputs?.bookmakerCode]);
@@ -856,6 +865,7 @@ export default function DepositWithdrawalScreen() {
   const resetForm = useCallback(() => {
     stopTransactionPolling();
     setMode('chat');
+    bookmakerPicked.current = false;
     setDepositStep(0);
     setProcessing(false);
     setManualDialOpened(false);
@@ -1062,7 +1072,7 @@ export default function DepositWithdrawalScreen() {
               caption={bm.disponible ? 'Dépôts et retraits' : 'Bientôt disponible'}
               selected={bm.disponible && bookmakerCode === bm.code}
               soon={!bm.disponible}
-              onPress={() => setBookmakerCode(bm.code)}
+              onPress={() => pickBookmaker(bm.code)}
               logo={bm.imageUrl
                 ? <OperatorImage folder="bookmakers" imageUrl={bm.imageUrl} style={st.choiceLogoImage} />
                 : <Text style={st.bookmakerLogoText} numberOfLines={1} adjustsFontSizeToFit>{bm.nom}</Text>}
