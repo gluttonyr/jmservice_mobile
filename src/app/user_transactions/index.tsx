@@ -269,7 +269,7 @@ export default function UserTransactionsScreen() {
                   <View style={st.cardHeader}>
                     <View style={st.titleGroup}>
                       <Text style={st.cardType} numberOfLines={1}>
-                        {item.type === 'DEPOT' ? 'Dépôt' : 'Retrait'} · {item.operateur || 'Mobile Money'}
+                        {item.type === 'DEPOT' ? 'Dépôt' : 'Retrait'} {item.bookmaker ?? '1XBET'} · {item.operateur || 'Mobile Money'}
                       </Text>
                       <View style={st.metaRow}>
                         {finished && (
@@ -346,7 +346,7 @@ export default function UserTransactionsScreen() {
             <Text style={st.modalIntro}>Vérifiez le récapitulatif. Nous recevrons votre demande et les informations de cette transaction.</Text>
             {!!claimTarget && (
               <View style={st.claimSummary}>
-                <Text style={st.summaryLine}>{claimTarget.type === 'DEPOT' ? 'Dépôt' : 'Retrait'} · {claimTarget.operateur || 'Transaction'}</Text>
+                <Text style={st.summaryLine}>{claimTarget.type === 'DEPOT' ? 'Dépôt' : 'Retrait'} {claimTarget.bookmaker ?? '1XBET'} · {claimTarget.operateur || 'Transaction'}</Text>
                 <Text style={st.summaryLine}>Date : {new Date(claimTarget.createdAt).toLocaleString('fr-FR')}</Text>
                 {claimTarget.montant > 0 && <Text style={st.summaryLine}>Montant : {claimTarget.montant.toLocaleString('fr-FR')} FCFA</Text>}
                 {!!claimTarget.numeroTelephone && <Text style={st.summaryLine}>Numéro : {claimTarget.numeroTelephone}</Text>}

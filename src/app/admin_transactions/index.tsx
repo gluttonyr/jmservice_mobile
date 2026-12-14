@@ -394,7 +394,7 @@ export default function AdminTransactionsScreen() {
                   <Smartphone color={item.type === 'DEPOT' ? Colors.admin : '#F59E0B'} size={18} />
                 </View>
                 <View style={styles.cardHeadingCopy}>
-                  <Text style={styles.cardTitle}>{item.type === 'DEPOT' ? 'Dépôt' : 'Retrait'} · {item.operateur || 'Mobile Money'}</Text>
+                  <Text style={styles.cardTitle}>{item.type === 'DEPOT' ? 'Dépôt' : 'Retrait'} {item.bookmaker ?? '1XBET'} · {item.operateur || 'Mobile Money'}</Text>
                   <Text style={styles.cardSubtitle}>{formatDateTime(item.createdAt)}</Text>
                 </View>
                 <Text style={styles.cardAmount}>
@@ -547,7 +547,7 @@ export default function AdminTransactionsScreen() {
             </Text>
             {!!transactionToReject && (
               <View style={styles.claimSummary}>
-                <Text style={styles.claimSummaryText}>{transactionToReject.type === 'DEPOT' ? 'Dépôt' : 'Retrait'} · {transactionToReject.userName || 'Client'}</Text>
+                <Text style={styles.claimSummaryText}>{transactionToReject.type === 'DEPOT' ? 'Dépôt' : 'Retrait'} {transactionToReject.bookmaker ?? '1XBET'} · {transactionToReject.userName || 'Client'}</Text>
                 <Text style={styles.claimSummaryText}>Statut actuel : {STATUS_LABEL[transactionToReject.statut]}</Text>
                 <Text style={styles.claimSummaryText}>Montant : {transactionToReject.montant > 0 ? `${transactionToReject.montant.toLocaleString('fr-FR')} FCFA` : 'non renseigné'}</Text>
                 {!!transactionToReject.referencePaiement && <Text style={styles.claimSummaryText}>Référence : {transactionToReject.referencePaiement}</Text>}
