@@ -8,6 +8,9 @@ export interface Bookmaker {
   ordre: number;
   /** False = listed as "Bientôt", cannot be chosen yet. */
   disponible: boolean;
+  /** Admin switches; absent on an older server = open. */
+  depotActif?: boolean;
+  retraitActif?: boolean;
 }
 
 /** Used when the server has no bookmaker list (older backend or offline): the app works as before, 1XBET only. */

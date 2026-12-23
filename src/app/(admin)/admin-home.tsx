@@ -23,6 +23,7 @@ import {
   ChevronRight,
   Crown,
   Image as ImageIcon,
+  KeyRound,
   Moon,
   Settings2,
   Shield,
@@ -169,6 +170,9 @@ function CashDeskSwitches({ status, onChange }: { status: AdminCaptureStatus | n
           )}
         </View>
       ))}
+      <TouchableOpacity onPress={() => router.push('/admin_caisse' as any)} style={styles.cashDeskLink} accessibilityRole="button">
+        <Text style={styles.cashDeskLinkText}>Par opérateur et bookmaker ›</Text>
+      </TouchableOpacity>
       <Text style={styles.cashDeskHint}>
         Prioritaire sur la capture : des dépôts fermés ici restent fermés même si le téléphone de capture envoie son signal.
       </Text>
@@ -412,6 +416,10 @@ export default function AdminDashboard() {
                 </View>
               ))}
             </View>
+            <TouchableOpacity onPress={() => router.push('/admin_password' as any)} style={styles.usersLink} accessibilityRole="button">
+              <KeyRound color={Colors.admin} size={15} />
+              <Text style={styles.usersLinkText}>Mot de passe oublié d’un client ›</Text>
+            </TouchableOpacity>
           </View>
         </Animated.View>
 
@@ -588,6 +596,10 @@ const styles = StyleSheet.create({
   cashDeskCopy: { flex: 1, minWidth: 0 },
   cashDeskLabel: { color: Colors.chrome, fontFamily: Font.bodyBold, fontSize: 16 },
   cashDeskState: { fontFamily: Font.bodySemiBold, fontSize: 13, marginTop: 1 },
+  cashDeskLink: { paddingVertical: 10, borderTopWidth: 1, borderTopColor: Colors.adminBorder, marginTop: 4 },
+  cashDeskLinkText: { color: Colors.admin, fontFamily: Font.bodyBold, fontSize: 13 },
+  usersLink: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 14, paddingTop: 12, borderTopWidth: 1, borderTopColor: Colors.adminBorder },
+  usersLinkText: { color: Colors.admin, fontFamily: Font.bodyBold, fontSize: 13 },
   cashDeskHint: { color: Colors.textSecondary, fontFamily: Font.body, fontSize: 12, lineHeight: 17, marginTop: 4 },
 
   countersRow: { flexDirection: 'row', gap: 12, marginTop: 12 },

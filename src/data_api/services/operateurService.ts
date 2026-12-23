@@ -13,6 +13,17 @@ export const operateurService = {
     }
   },
 
+  /** Admin: every operator, inactive ones too, with the deposit / withdrawal switches. */
+  getAllForAdmin: async (): Promise<Operateur[]> => {
+    try {
+      const response = await api.get<any>('/operateurs/admin');
+      return response.data;
+    } catch (error) {
+      logError('Get admin operateurs failed');
+      throw error;
+    }
+  },
+
   getById: async (id: string): Promise<Operateur> => {
     try {
       return await api.get<Operateur>(`/operateurs/${id}`);

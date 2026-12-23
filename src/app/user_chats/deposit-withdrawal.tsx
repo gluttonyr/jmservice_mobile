@@ -298,7 +298,11 @@ export default function DepositWithdrawalScreen() {
     if (saved && bookmakers.some((b) => b.code === saved && b.disponible)) setBookmakerCode(saved);
   }, [bookmakers, lastUsedInputs?.bookmakerCode]);
 
-  const currentBookmaker = bookmakers.find((b) => b.code === bookmakerCode && b.disponible);
+  /** Admin switches per bookmaker and operator: closed for this flow = shown "Fermé", cannot be chosen. */
+  const openForMode = (item: { depotActif?: boolean; retraitActif?: boolean }) =>
+    (mode === 'withdrawal' ? item.retraitActif : item.depotActif) !== false;
+  const closedCaption = mode === 'withdrawal' ? 'Retraits fermés' : 'Dépôts fermés';
+  const currentBookmaker = bookmakers.find((b) => b.code === bookmakerCode && b.disponible && openForMode(b));
   /** Name shown in the texts (1XBET, 1WIN…). */
   const bkName = currentBookmaker?.nom ?? bookmakerCode ?? '1XBET';
   // Only the 1XBET cash desk can look a player up: other bookmakers (1WIN) take the ID as typed.
@@ -332,6 +336,13 @@ export default function DepositWithdrawalScreen() {
   useEffect(() => {
     loadOperators();
   }, [loadOperators]);
+
+  // The admin can close an operator or a bookmaker at any time: reread both lists when a flow opens.
+  useEffect(() => {
+    if (mode === 'chat') return;
+    loadBookmakers();
+    loadOperators();
+  }, [mode, loadBookmakers, loadOperators]);
 
   const [operatorId, setOperatorId] = useState('');
   const selectOperator = useCallback((nextOperatorId: string) => {
@@ -485,7 +496,7 @@ export default function DepositWithdrawalScreen() {
     return () => { cancelled = true; clearInterval(captureTimer); };
   }, []));
 
-  const currentOperator = operators.find((o) => o.trackingId === operatorId);
+  const currentOperator = operators.find((o) => o.trackingId === operatorId && openForMode(o));
   const depositProgressStep = depositStep === 0 ? 1 : depositStep === 1 ? 2 : depositStep === 4 ? 3 : depositStep === 5 ? 5 : 4;
   const depositProgressLabels = ['Bookmaker', 'Opérateur', 'Compte', 'Paiement', 'Code'];
   const paymentProgressStep = transaction?.creditError
@@ -1069,9 +1080,10 @@ export default function DepositWithdrawalScreen() {
             <ChoiceCard
               key={bm.trackingId}
               title={bm.nom}
-              caption={bm.disponible ? 'Dépôts et retraits' : 'Bientôt disponible'}
-              selected={bm.disponible && bookmakerCode === bm.code}
-              soon={!bm.disponible}
+              caption={!bm.disponible ? 'Bientôt disponible' : openForMode(bm) ? 'Dépôts et retraits' : closedCaption}
+              selected={bm.disponible && openForMode(bm) && bookmakerCode === bm.code}
+              soon={!bm.disponible || !openForMode(bm)}
+              badge={bm.disponible ? 'Fermé' : 'Bientôt'}
               onPress={() => pickBookmaker(bm.code)}
               logo={bm.imageUrl
                 ? <OperatorImage folder="bookmakers" imageUrl={bm.imageUrl} style={st.choiceLogoImage} />
@@ -1096,12 +1108,19 @@ export default function DepositWithdrawalScreen() {
         <ChoiceCard
           key={op.trackingId}
           title={op.nom}
-          caption={caption}
-          selected={operatorId === op.trackingId}
+          caption={openForMode(op) ? caption : closedCaption}
+          selected={openForMode(op) && operatorId === op.trackingId}
+          soon={!openForMode(op)}
+          badge="Fermé"
           onPress={() => selectOperator(op.trackingId)}
           logo={<OperatorImage imageUrl={op.imageUrl} style={st.choiceLogoImage} />}
         />
       ))}
+      {list.length > 0 && !list.some(openForMode) && (
+        <Text style={st.errorText}>
+          {mode === 'withdrawal' ? 'Les retraits' : 'Les dépôts'} sont fermés sur tous les opérateurs pour le moment. Réessayez plus tard.
+        </Text>
+      )}
     </View>
   );
 
@@ -1175,8 +1194,8 @@ export default function DepositWithdrawalScreen() {
                 ) : renderOperatorChoices(operators, 'Paiement par code USSD')}
                 <GreenButton
                   title="Suivant →"
-                  onPress={() => operatorId && setDepositStep(4)}
-                  disabled={!operatorId || loadingOperators}
+                  onPress={() => currentOperator && setDepositStep(4)}
+                  disabled={!currentOperator || loadingOperators}
                   style={st.pageBtn}
                 />
               </>
@@ -1565,7 +1584,7 @@ export default function DepositWithdrawalScreen() {
                 ? <ActivityIndicator color={Colors.goldText} style={{ marginVertical: 32 }} />
                 : renderOperatorChoices(operators.filter((op) => op.active), 'Reçoit votre retrait')}
               {!loadingOperators && !operators.some((op) => op.active) && <Text style={st.errorText}>Aucun opérateur disponible. Réessayez plus tard.</Text>}
-              <GreenButton title="Suivant →" onPress={() => operatorId && setWithdrawalStep(2)} disabled={!operatorId || loadingOperators} style={st.pageBtn} />
+              <GreenButton title="Suivant →" onPress={() => currentOperator && setWithdrawalStep(2)} disabled={!currentOperator || loadingOperators} style={st.pageBtn} />
             </>
           )}
 

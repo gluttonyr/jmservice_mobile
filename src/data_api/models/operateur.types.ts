@@ -11,6 +11,9 @@ export interface Operateur {
   notificationPatternAdmin?: string | null;
   imageUrl?: string | null;
   active: boolean;
+  /** Admin switches; absent on an older server = open. */
+  depotActif?: boolean;
+  retraitActif?: boolean;
   createdAt: string;
   updatedAt: string;
 }
@@ -37,4 +40,6 @@ export interface UpdateOperateurDto {
   notificationPatternAdmin?: string;
   imageUrl?: string;
   active?: boolean;
+  depotActif?: boolean;
+  retraitActif?: boolean;
 }

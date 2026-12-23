@@ -7,7 +7,7 @@ import { Font } from '@/constants/fonts';
 
 /**
  * One choice of a list (bookmaker, operator): logo tile, name, caption and a radio on the right.
- * `soon` replaces the radio with a "Bientôt" badge and makes the card unselectable.
+ * `soon` replaces the radio with a badge ("Bientôt", or `badge`, e.g. "Fermé") and makes the card unselectable.
  */
 export function ChoiceCard({
   logo,
@@ -15,6 +15,7 @@ export function ChoiceCard({
   caption,
   selected,
   soon = false,
+  badge = 'Bientôt',
   onPress,
 }: {
   logo: ReactNode;
@@ -22,6 +23,7 @@ export function ChoiceCard({
   caption?: string;
   selected: boolean;
   soon?: boolean;
+  badge?: string;
   onPress: () => void;
 }) {
   const body = (
@@ -32,7 +34,7 @@ export function ChoiceCard({
         {!!caption && <Text style={styles.caption} numberOfLines={1}>{caption}</Text>}
       </View>
       {soon ? (
-        <View style={styles.soon}><Text style={styles.soonText}>Bientôt</Text></View>
+        <View style={styles.soon}><Text style={styles.soonText}>{badge}</Text></View>
       ) : selected ? (
         <View style={styles.radioOn}><Check color={Colors.onGold} size={18} strokeWidth={3} /></View>
       ) : (
@@ -49,7 +51,7 @@ export function ChoiceCard({
       style={[styles.halo, selected && styles.haloOn, soon && styles.soonCard]}
       accessibilityRole="radio"
       accessibilityState={{ selected, disabled: soon }}
-      accessibilityLabel={soon ? `${title}, bientôt disponible` : title}
+      accessibilityLabel={soon ? `${title}, ${caption || badge}` : title}
     >
       {selected ? (
         <LinearGradient colors={[pick('#1B3A8C', '#EEF4FF'), pick('#0F1F55', '#DCE8FF')]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={[styles.card, styles.cardOn]}>
